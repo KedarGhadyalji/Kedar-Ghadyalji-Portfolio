@@ -1,6 +1,6 @@
-# Karsten's Website
+# Kedar's Website
 
-Link: https://karsten-uy.github.io/karsten_website/
+Link: kedar-ghadyalji-portfolio.vercel.app
 
 Welcome to my website! This project showcases my portfolio, projects, and more.
 
