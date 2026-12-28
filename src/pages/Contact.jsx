@@ -23,7 +23,7 @@ import CopyToast from "../components/CopyToast";
 const EYEBROW =
   "font-source-code-pro text-sm font-bold uppercase tracking-[0.3em] text-[#5ce1e6] pixel-shadow";
 const CARD =
-  "flex h-full flex-col rounded-2xl border border-white/10 bg-[#0b0f1f]/50 p-6 backdrop-blur-md transition-all duration-300 hover:border-[#5ce1e6]/30 hover:shadow-[0_4px_24px_rgba(92,225,230,0.05)]";
+  "flex h-full flex-col px-panel border border-white/10 bg-[#0b0f1f]/50 p-6 backdrop-blur-md transition-all duration-300 hover:border-[#5ce1e6]/30 hover:shadow-[0_4px_24px_rgba(92,225,230,0.05)]";
 
 const ICONS = {
   email: (

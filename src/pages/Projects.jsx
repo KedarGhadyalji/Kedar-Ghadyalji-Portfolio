@@ -39,7 +39,7 @@ const Projects = () => {
         <div className={styles.boxWidth || "w-full max-w-[1280px]"}>
           <motion.div
             {...pageFade}
-            className="relative mx-auto w-full overflow-hidden rounded-[28px] py-8 sm:py-12"
+            className="relative mx-auto w-full overflow-hidden py-8 sm:py-12"
           >
             <Sparkles />
 

@@ -15,7 +15,7 @@ import { pageFade } from "../utils/motion";
 import Bullet from "../components/Bullet";
 import CertificationCard from "../components/CertificationCard";
 
-const CARD = "rounded-2xl border border-white/10 bg-[#0b0f1f]/80";
+const CARD = "px-panel border border-white/10 bg-[#0b0f1f]/80";
 const CHIP =
   "rounded-full border border-[#5ce1e6]/30 bg-[#5ce1e6]/10 px-2.5 py-0.5 font-source-code-pro text-xs text-[#7de7eb]";
 
@@ -87,7 +87,7 @@ const Experience = () => (
     {...pageFade}
     className="mx-auto w-[min(94vw,1120px)] py-8 text-left sm:py-12 sm:px-10 px-4"
   >
-    <section className="relative overflow-hidden rounded-[28px]">
+    <section className="relative overflow-hidden">
       <Sparkles />
 
       <div className="relative">
