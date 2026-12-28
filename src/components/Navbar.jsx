@@ -96,8 +96,15 @@ const Navbar = () => {
             }`}
             onClick={() => handleNavigation(nav.id)}
           >
-            <Link to={`/${nav.id}`} className="text-white">
+            <Link
+              to={`/${nav.id}`}
+              className="relative block pb-1 text-white"
+              aria-current={currentId === nav.id ? "page" : undefined}
+            >
               {nav.title}
+              {currentId === nav.id && (
+                <motion.span layoutId="nav-mark" className="absolute inset-x-0 -bottom-1 h-1 bg-[#5ce1e6]" />
+              )}
             </Link>
           </motion.li>
         ))}
