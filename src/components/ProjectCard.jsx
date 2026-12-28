@@ -6,6 +6,7 @@
  * via the `project` prop — this component holds no data of its own.
  * Used by: src/pages/Projects.jsx, once per entry in `cardProjects`.
  */
+import { useState } from "react";
 import { SiGithub } from "react-icons/si";
 
 const CHIP =
@@ -13,9 +14,10 @@ const CHIP =
 
 const ProjectCard = ({ project }) => {
   const hasLink = Boolean(project.Github?.href);
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f1f]/80 transition-all duration-200 hover:border-[#5ce1e6]/40 hover:shadow-[0_0_28px_rgba(92,225,230,0.2)]">
+    <article className="group overflow-hidden px-panel border border-white/10 bg-[#0b0f1f]/80 transition-all duration-200 hover:border-[#5ce1e6]/40 hover:shadow-[0_0_28px_rgba(92,225,230,0.2)]">
       <div className="flex flex-col md:flex-row">
         {/* Image, with a GitHub-icon overlay on hover if a repo link exists */}
         <div className="relative flex items-center justify-center border-b border-white/5 bg-[#0b0f1f] md:w-2/5 md:border-b-0 md:border-r lg:w-[38%]">
@@ -50,9 +52,17 @@ const ProjectCard = ({ project }) => {
             <h2 className="mb-3 text-xl font-bold leading-tight text-white font-source-code-pro">
               {project.title}
             </h2>
-            <p className="font-source-code-pro text-xs leading-relaxed text-white/70 sm:text-sm">
+            <p className={`text-sm leading-relaxed text-white/75 ${expanded ? "" : "line-clamp-3"}`}>
               {project.desc}
             </p>
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((v) => !v)}
+              className="mt-2 text-base text-[#7de7eb] underline underline-offset-4"
+            >
+              {expanded ? "Show less" : "Read more"}
+            </button>
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-4">

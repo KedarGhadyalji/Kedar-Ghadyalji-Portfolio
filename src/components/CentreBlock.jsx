@@ -69,14 +69,14 @@ const CentreBlock = () => {
   return (
     <section
       id="home"
-      className={`relative flex items-start ${styles.paddingY}`}
+      className={`relative flex items-start px-3 sm:px-0 ${styles.paddingY}`}
     >
       <div className={`${styles.flexStart} flex-col xl:px-0`}>
         <div>
           <p className="text-left font-source-code-pro font-semibold uppercase tracking-[0.25em] text-white text-sm sm:text-base mb-2 pixel-shadow">
             {hero.eyebrow}
           </p>
-          <h1 className="text-left font-source-code-pro font-bold text-white md:mr-10 md:text-[80px] text-[50px] leading-[1.05] mb-3 sm:mb-5 pixel-shadow">
+          <h1 className="text-left font-source-code-pro font-bold text-white md:mr-10 text-[clamp(36px,11.5vw,80px)] leading-[1.05] mb-3 sm:mb-5 pixel-shadow">
             {hero.name.first} {hero.name.last}
           </h1>
           <p className="font-source-code-pro font-normal text-white md:mr-10 md:text-[30px] text-[25px] mb-2 sm:mb-3 pixel-shadow">

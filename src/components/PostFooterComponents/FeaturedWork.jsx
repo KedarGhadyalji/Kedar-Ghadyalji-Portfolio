@@ -28,7 +28,7 @@ const FeaturedWork = () => {
         Selected projects
       </h2>
 
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f1f]/50 backdrop-blur-sm">
+      <div className="overflow-hidden px-panel border border-white/10 bg-[#0b0f1f]/50 backdrop-blur-sm">
         {featuredWork.map((p) => {
           // Only render as a link if the project actually has a repo URL.
           const hasLink = Boolean(p.Github?.href);
@@ -71,7 +71,7 @@ const FeaturedWork = () => {
 
               {/* Title, kind, and tags */}
               <div className="min-w-0 flex-1">
-                <h3 className="truncate text-lg font-bold leading-tight text-white sm:text-xl">
+                <h3 className="text-lg sm:truncate font-bold leading-tight text-white sm:text-xl">
                   {p.title}
                 </h3>
                 <p className="mt-0.5 font-source-code-pro text-xs font-bold uppercase tracking-[0.15em] text-[#5ce1e6]">
