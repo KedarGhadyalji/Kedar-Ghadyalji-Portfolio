@@ -4,6 +4,7 @@ export default {
   mode: "jit",
   theme: {
     extend: {
+      borderRadius: { sm: '0', DEFAULT: '0', md: '0', lg: '0', xl: '0', '2xl': '0', '3xl': '0' },
       colors: {
         primary: "#00040f",
         secondary: "#00f6ff",
@@ -11,7 +12,7 @@ export default {
         dimBlue: "rgba(9, 151, 124, 0.1)",
       },
       fontFamily: {
-        sans: ['Pixelify Sans', 'monospace'],
+        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
       },
     },
     screens: {

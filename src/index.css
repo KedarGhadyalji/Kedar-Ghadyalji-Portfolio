@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap');
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/700.css';
 
 @tailwind base;
 @tailwind components;
@@ -588,3 +590,43 @@ Pixel boxes
 .pause-jack:hover svg {
   color: #7de7eb;
 }
+/* ---- Polish layer: pixel type, panels, buttons, motion ---- */
+@font-face {
+  font-family: 'KG Pixel';
+  src: url('@fontsource/jersey-25/files/jersey-25-latin-400-normal.woff2') format('woff2');
+  size-adjust: 112%;
+  font-display: swap;
+}
+h1, h2, h3, nav, button, .uppercase, .font-pixel, .rock-surface, .bg-blue-gradient, .pause-menu {
+  font-family: 'KG Pixel', monospace !important;
+  font-weight: 400 !important;
+}
+h1, h2, h3 { letter-spacing: 0.01em !important; }
+
+/* One square, hard-shadowed "game window" for every card */
+.px-panel {
+  background-color: rgba(13, 15, 34, 0.88) !important;
+  border: 3px solid #3b4176 !important;
+  box-shadow: 6px 6px 0 rgba(4, 4, 14, 0.55) !important;
+  transition: border-color 0.15s steps(3), transform 0.15s steps(3);
+}
+.px-panel:hover { border-color: #5ce1e6 !important; }
+
+span[class*="rounded-full"][class*="border"] { border-radius: 0; }
+
+/* Buttons press down like keys */
+.bg-blue-gradient {
+  background: #5ce1e6;
+  box-shadow: 0 5px 0 #17707e !important;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.bg-blue-gradient:hover { transform: translateY(2px); box-shadow: 0 3px 0 #17707e !important; }
+.bg-blue-gradient:active { transform: translateY(5px); box-shadow: 0 0 0 #17707e !important; }
+
+:focus-visible { outline: 3px solid #5ce1e6; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+html, body { overflow-x: clip; }
