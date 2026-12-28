@@ -26,10 +26,10 @@ const About = () => (
     className="mx-auto w-[min(92vw,1024px)] space-y-12 py-8 text-left sm:py-12"
   >
     {/* 1 — Hero panel */}
-    <section className="group rounded-3xl border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:scale-[1.01] hover:border-[#5ce1e6] hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:p-9">
+    <section className="group px-panel border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:p-9">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
         {/* Image profile holder */}
-        <div className="relative h-24 w-24 flex-none overflow-hidden rounded-2xl border border-white/15 transition-colors duration-200 group-hover:border-black/20 sm:h-44 sm:w-44">
+        <div className="relative h-24 w-24 flex-none overflow-hidden px-panel border border-white/15 transition-colors duration-200 group-hover:border-black/20 sm:h-44 sm:w-44">
           <img
             src={photo}
             alt="Kedar Ghadyalji"
@@ -87,13 +87,13 @@ const About = () => (
 
       <Link
         to={glance.cta.to}
-        className={`flex flex-col rounded-2xl border border-white/10 bg-[#0b0f1f]/50 p-6 backdrop-blur-sm hover:shadow-[0_0_28px_rgba(92,225,230,0.45)] ${PANEL_HOVER}`}
+        className={`flex flex-col px-panel border border-white/10 bg-[#0b0f1f]/50 p-6 backdrop-blur-sm hover:shadow-[0_0_28px_rgba(92,225,230,0.45)] ${PANEL_HOVER}`}
       >
         <p className={`mb-4 ${EYEBROW}`}>{glance.heading}</p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-5">
           {glance.stats.map((s) => (
             <div key={s.label}>
-              <p className="text-3xl font-bold leading-none text-[#5ce1e6] transition-colors duration-200 group-hover:text-black sm:text-4xl">
+              <p className="font-pixel text-4xl leading-none text-[#5ce1e6] transition-colors duration-200 group-hover:text-black sm:text-5xl">
                 {s.value}
               </p>
               <p className="mt-1 font-source-code-pro text-sm text-white/60 transition-colors duration-200 group-hover:text-black/70">
@@ -150,7 +150,7 @@ const About = () => (
       <p className="mb-2 font-source-code-pro text-sm font-bold uppercase tracking-[0.3em] text-[#5ce1e6] pixel-shadow">
         {disciplines.eyebrow}
       </p>
-      <h2 className="mb-6 text-3xl font-bold text-white pixel-shadow sm:text-4xl">
+      <h2 className="mb-6 text-3xl font-bold text-white pixel-shadow sm:text-5xl">
         {disciplines.heading}
       </h2>
       <div className="space-y-4">
@@ -159,7 +159,7 @@ const About = () => (
           return (
             <div
               key={d.title}
-              className="flex gap-4 rounded-2xl border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.45)] sm:gap-6"
+              className="flex gap-4 px-panel border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.45)] sm:gap-6"
             >
               <div className="grid h-12 w-12 flex-none place-items-center rounded-xl border border-[#5ce1e6]/30 bg-[#0b0f1f]/60 text-[#5ce1e6]">
                 {DisciplineIcon && <DisciplineIcon className="h-6 w-6" />}
@@ -191,7 +191,7 @@ const About = () => (
     {/* 4 — Closing call to action panel */}
     <Link
       to={cta.to}
-      className={`flex flex-col items-start justify-between gap-5 rounded-3xl border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm hover:scale-[1.01] hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:flex-row sm:items-center sm:p-9 ${PANEL_HOVER}`}
+      className={`flex flex-col items-start justify-between gap-5 px-panel border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:flex-row sm:items-center sm:p-9 ${PANEL_HOVER}`}
     >
       <div>
         <h2 className="text-2xl font-bold text-white transition-colors duration-200 group-hover:text-black pixel-shadow sm:text-3xl">
