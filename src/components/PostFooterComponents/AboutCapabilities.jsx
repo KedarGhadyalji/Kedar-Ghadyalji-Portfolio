@@ -18,10 +18,10 @@ const AboutCapabilities = () => (
     <section className="mb-10">
       <Link
         to={aboutIntro.ctaTo}
-        className="group block cursor-pointer rounded-3xl border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:scale-[1.01] hover:border-[#5ce1e6] hover:bg-[#5ce1e6] hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:p-9"
+        className="group block cursor-pointer px-panel border border-white/10 bg-[#222a47]/55 p-6 backdrop-blur-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:bg-[#5ce1e6] hover:shadow-[0_0_36px_rgba(92,225,230,0.5)] sm:p-9"
       >
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
-          <div className="relative h-24 w-24 flex-none overflow-hidden rounded-2xl border border-white/15 transition-colors duration-200 group-hover:border-black/20 sm:h-auto sm:w-44 sm:self-stretch">
+          <div className="relative h-24 w-24 flex-none overflow-hidden px-panel border border-white/15 transition-colors duration-200 group-hover:border-black/20 sm:h-auto sm:w-44 sm:self-stretch">
             <img
               src={Kedar}
               alt="Kedar Ghadyalji"
@@ -69,7 +69,7 @@ const AboutCapabilities = () => (
           return (
             <div
               key={item.title}
-              className="group cursor-pointer rounded-2xl border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-200 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.55)]"
+              className="group cursor-pointer px-panel border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-200 hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.55)]"
             >
               <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl border border-[#5ce1e6]/30 bg-[#0b0f1f]/60">
                 {/* Dynamic Lucide Icon Render instead of <img> */}

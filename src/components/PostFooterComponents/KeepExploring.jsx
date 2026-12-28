@@ -45,7 +45,7 @@ const KeepExploring = () => (
           <Link
             key={card.to}
             to={card.to}
-            className="group flex flex-col rounded-2xl border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:bg-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.5)]"
+            className="group flex flex-col px-panel border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:bg-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.5)]"
           >
             {/* Logo and Title in the same row layout */}
             <div className="flex items-center gap-3 mb-2">

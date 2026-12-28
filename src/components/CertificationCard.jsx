@@ -11,7 +11,7 @@ const CertificationCard = ({ certification }) => {
   const { image, title, issuer, month, year, credentialUrl } = certification;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f1f]/40 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.45)]">
+    <div className="flex flex-col overflow-hidden px-panel border border-white/10 bg-[#0b0f1f]/40 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.45)]">
       <div className="relative aspect-video w-full flex-none overflow-hidden border-b border-white/10 bg-[#0b0f1f]">
         {image ? (
           <img

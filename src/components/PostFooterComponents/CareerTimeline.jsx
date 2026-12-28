@@ -30,7 +30,7 @@ const CareerTimeline = () => (
             </div>
           </div>
 
-          <div className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-300 hover:border-white/20">
+          <div className="min-w-0 flex-1 px-panel border border-white/10 bg-[#0b0f1f]/40 p-5 transition-all duration-300 hover:border-white/20">
             <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
               <h3 className="text-xl font-bold leading-tight text-white font-source-code-pro">
                 {job.company}
