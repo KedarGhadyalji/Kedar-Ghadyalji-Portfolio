@@ -159,6 +159,11 @@ const AppContent = () => {
 
   useDocumentMeta(pageMeta[location.pathname] ?? NOT_FOUND_META);
 
+  // Each page starts at the top instead of keeping the last page's scroll.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname]);
+
   const postFooterRef = useRef(null);
 
   // Kirby (the floating mascot) is positioned imperatively via this ref — on both
@@ -193,11 +198,12 @@ const AppContent = () => {
       el.style.top = `${clientY + window.scrollY + 35}px`;
     };
     el.style.transform = "translate(-50%, -50%)";
-    place();
+    el.style.opacity = "0";
 
     const onMove = (e) => {
       clientX = e.clientX;
       clientY = e.clientY;
+      el.style.opacity = "1";
       place();
     };
     const onScroll = () => place();
@@ -383,9 +389,18 @@ const AppContent = () => {
             // the grass keeps foliage behind the grass blades' transparent gaps.
             backgroundPosition: "center bottom",
             backgroundRepeat: "no-repeat",
+            imageRendering: "pixelated",
             zIndex: 0,
           }}
         />
+
+        {isHomePage && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "linear-gradient(90deg, rgba(5,6,18,0.7) 0%, rgba(5,6,18,0.4) 55%, transparent 100%)" }}
+          />
+        )}
 
         {/* Navbar */}
         <div
