@@ -36,7 +36,7 @@ const Footer = () => {
             href={contactInfo.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white rock-surface text-xs py-2 px-4 pixel-shadow"
+            className="text-white rock-surface text-sm inline-flex min-h-[44px] items-center px-4 pixel-shadow"
           >
             Resume
           </a>
@@ -53,14 +53,14 @@ const Footer = () => {
                 key={social.id}
                 whileHover="hover"
                 variants={hoverVariants}
-                className="flex items-center justify-center rock-surface text-xs py-2 px-2"
+                className="flex items-center justify-center rock-surface h-11 w-11"
               >
                 <a
                   href={social.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex items-center justify-center"
+                  className="flex h-full w-full items-center justify-center"
                 >
                   <Icon
                     aria-hidden="true"
@@ -82,7 +82,7 @@ const Footer = () => {
           <button
             type="button"
             onClick={() => copy(contactInfo.email)}
-            className="flex items-center text-white rock-surface text-xs py-2 px-4 pixel-shadow"
+            className="flex min-h-[44px] items-center text-white rock-surface text-sm px-4 pixel-shadow"
           >
             <img src={email} alt="Email Icon" loading="lazy" decoding="async" className="w-[25px] h-[15px] mr-2" />
             {contactInfo.email}

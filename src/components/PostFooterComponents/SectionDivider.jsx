@@ -1,6 +1,6 @@
 /**
- * What: game-HUD banner that splits the home post-footer into three
- * "levels" (01 About / 02 Experience / 03 Contact). Each bar: pixel bracket
+ * What: game-HUD banner that splits the home post-footer into four
+ * "levels" (About, Experience, Projects, Contact). Each bar: pixel bracket
  * corners, a LEVEL 0N · EYEBROW label, an N / TOTAL counter, the big title,
  * and a segmented meter that fills further every level — so the three bars
  * together read as a progress gauge for how far down the page you are.
@@ -10,7 +10,7 @@
  */
 
 // Fixed segment count so the meter reads as a chunky arcade gauge; lit segments
-// scale with the level, giving clean thirds (5 / 10 / 15).
+// scale with the level, giving even steps.
 const SEGMENTS = 15;
 
 // Brighter L-shaped accents at each corner — the "HUD frame" over the box border.
@@ -28,20 +28,15 @@ const SectionDivider = ({ level, total, eyebrow, title }) => {
   const pad = String(level).padStart(2, '0');
 
   return (
-    <section className="relative mb-8 overflow-hidden rounded-lg border border-[#5ce1e6]/20 bg-[#0b0f1f]/85 px-5 py-5 shadow-[0_0_30px_rgba(8,4,12,0.5)] backdrop-blur-sm sm:px-7 sm:py-6">
-      {/* Soft ambient glow, matching the accent used on cards/buttons elsewhere. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-16 h-40 w-40 rounded-full bg-[#5ce1e6]/10 blur-3xl"
-      />
+    <section className="relative mb-8 overflow-hidden border-[3px] border-[#3b4176] bg-[#0b0f1f]/90 px-5 py-5 shadow-[6px_6px_0_rgba(4,4,14,0.55)] sm:px-7 sm:py-6">
       <Corners />
 
       {/* Level label (left) + progress counter (right) */}
-      <div className="relative flex items-center justify-between font-source-code-pro text-[11px] font-bold uppercase tracking-[0.3em] sm:text-xs">
+      <div className="relative flex items-center justify-between font-source-code-pro text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.3em]">
         <span className="text-[#5ce1e6] pixel-shadow">
           Level {pad} <span className="text-[#5ce1e6]/40">·</span> {eyebrow}
         </span>
-        <span className="tracking-[0.2em] text-white/45">
+        <span className="tracking-[0.2em] text-white/70">
           {level} / {total}
         </span>
       </div>
@@ -51,16 +46,15 @@ const SectionDivider = ({ level, total, eyebrow, title }) => {
       </h2>
 
       {/* Segmented meter — decorative; fills to this level's share of the page.
-          Lit segments use the same blue-gradient as CTA buttons/current-role
-          badges elsewhere, so the meter reads as part of the same accent family. */}
+      */}
       <div aria-hidden="true" className="relative mt-4 flex gap-1">
         {Array.from({ length: SEGMENTS }).map((_, i) => (
           <span
             key={i}
             className={
               i < lit
-                ? 'h-2.5 flex-1 rounded-[2px] bg-blue-gradient shadow-[0_0_8px_rgba(92,225,230,0.6)]'
-                : 'h-2.5 flex-1 rounded-[2px] bg-[#5ce1e6]/10'
+                ? 'h-2.5 flex-1 bg-[#5ce1e6]'
+                : 'h-2.5 flex-1 bg-[#5ce1e6]/15'
             }
           />
         ))}

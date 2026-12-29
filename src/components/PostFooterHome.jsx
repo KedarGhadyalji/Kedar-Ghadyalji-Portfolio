@@ -1,8 +1,8 @@
 /**
  * What: the home post-footer — four numbered "levels" (SectionDivider
  * banners) composing About (intro + capabilities + tech stack), Experience
- * (career timeline), Projects (featured work), and Contact (closing CTA +
- * nav cards).
+ * (quest log), Projects (featured work), and Contact (contact button
+ * and links).
  * Data from: src/data/home.js (sectionDividers); each child component pulls
  * its own content from src/data/.
  * Used by: src/App.jsx, rendered only on the home route.
@@ -28,7 +28,7 @@ const PostFooterHome = () => (
     <SectionDivider {...sectionDividers.experience} />
     <CareerTimeline />
 
-    {/* 03 — Projects */}
+    {/* 03: Projects */}
     <SectionDivider {...sectionDividers.projects} />
     <FeaturedWork />
 

@@ -10,10 +10,10 @@
    Replaces the inline style={{ textShadow: '...' }} that was repeated ~30x. */
 @layer utilities {
   .pixel-shadow {
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
   }
   .pixel-shadow-sm {
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
   }
 
   /* Flickering pixel stars (used in the header). Each star sets its own
@@ -67,7 +67,7 @@
     border-style: solid;
     border-width: 3px;
     border-color: #8c8c8c #2c2c2c #2c2c2c #8c8c8c; /* top right bottom left */
-    box-shadow: 0 0 0 1px #161616, 0 4px 10px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1px #161616, 0 4px 0 rgba(0, 0, 0, 0.5);
   }
 }
 
@@ -78,209 +78,8 @@
   70%      { opacity: 0.85; }
 }
 
-:root {
-  --black-gradient: linear-gradient(
-    144.39deg,
-    #ffffff -278.56%,
-    #6d6d6d -78.47%,
-    #11101d 91.61%
-  );
-  --card-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
-}
-
 * {
   scroll-behavior: smooth;
-}
-
-.text-gradient {
-  background: radial-gradient(
-    64.18% 64.18% at 71.16% 35.69%,
-    #def9fa 0.89%,
-    #bef3f5 17.23%,
-    #9dedf0 42.04%,
-    #7de7eb 55.12%,
-    #5ce1e6 71.54%,
-    #33bbcf 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
-}
-
-.text-nonclickblue {
-  color: #72e1e7;
-}
-
-
-
-
-.bg-blue-gradient {
-  background: linear-gradient(
-    157.81deg,
-    #def9fa -43.27%,
-    #bef3f5 -21.24%,
-    #9dedf0 12.19%,
-    #7de7eb 29.82%,
-    #5ce1e6 51.94%,
-    #33bbcf 90.29%
-  );
-}
-
-.bg-darkblue-gradient {
-  background: linear-gradient(
-    157.81deg,
-    #a0d3d9 -43.27%, /* Darker shade of the first color */
-    #8ac8cc -21.24%, /* Darker shade of the second color */
-    #6db9c4 12.19%,  /* Darker shade of the third color */
-    #4ab4bc 29.82%,  /* Darker shade of the fourth color */
-    #2d9aaf 51.94%,  /* Darker shade of the fifth color */
-    #1a7f8e 90.29%   /* Darker shade of the sixth color */
-  );
-}
-
-.bg-lightblue-gradient {
-  background: linear-gradient(
-    157.81deg,
-    #def9fa -43.27%,
-    #def9fa -21.24%,
-    #bef3f5 12.19%,
-    #bef3f5 29.82%,
-    #9dedf0 51.94%,
-    #9dedf0 90.29%
-  );
-}
-
-
-.bg-button-blue {
-  background-color: #006cb4;
-}
-
-
-
-.bg-black-gradient {
-  background: linear-gradient(
-    144.39deg,
-    #ffffff -278.56%,
-    #6d6d6d -78.47%,
-    #11101d 91.61%
-  );
-}
-
-.bg-black-gradient-2 {
-  background: linear-gradient(
-    -168.39deg,
-    #ffffff -278.56%,
-    #6d6d6d -78.47%,
-    #11101d 91.61%
-  );
-}
-
-.bg-gray-gradient {
-  background: linear-gradient(
-    153.47deg,
-    rgba(255, 255, 255, 0) -341.94%,
-    #14101d 95.11%
-  );
-}
-
-.bg-discount-gradient {
-  background: linear-gradient(125.17deg, #272727 0%, #11101d 100%);
-}
-
-.box-shadow {
-  box-shadow: 0px 20px 100px -10px rgba(66, 71, 91, 0.1);
-}
-
-.sidebar {
-  -webkit-animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  animation: slide-top 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
-@-webkit-keyframes slide-top {
-  0% {
-    -webkit-transform: translateY(100px);
-    transform: translateY(100px);
-  }
-  100% {
-    -webkit-transform: translateY(0);
-    transform: translateY(0);
-  }
-}
-
-@keyframes slide-top {
-  0% {
-    -webkit-transform: translateY(100px);
-    transform: translateY(100px);
-  }
-  100% {
-    -webkit-transform: translateY(0);
-    transform: translateY(0);
-  }
-}
-
-.feature-card:hover {
-  background: var(--black-gradient);
-  box-shadow: var(--card-shadow);
-}
-
-/* "Spotlight" hover for the home career timeline: hovering one role keeps it lit
-   while the others fade back and desaturate, pulling focus to the active role.
-   With nothing hovered, every row renders normally. */
-.career-spotlight .career-row {
-  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
-}
-.career-spotlight:has(.career-row:hover) .career-row:not(:hover) {
-  opacity: 0.35;
-  filter: grayscale(0.75);
-}
-
-.feedback-container .feedback-card:last-child {
-  margin-right: 0px;
-}
-
-.feedback-card {
-  background: transparent;
-}
-
-.feedback-card:hover {
-  background: var(--black-gradient);
-}
-
-.blue__gradient {
-  background: linear-gradient(180deg, rgba(188, 165, 255, 0) 0%, #214d76 100%);
-  filter: blur(123px);
-}
-
-.pink__gradient {
-  background: linear-gradient(90deg, #f4c4f3 0%, #fc67fa 100%);
-  filter: blur(900px);
-}
-
-.white__gradient {
-  background: rgba(255, 255, 255, 0.6);
-  filter: blur(750px);
-}
-
-/* Add this style to your existing CSS or create a new CSS file */
-.rounded-box {
-  background-color: #2196F3;
-  display: inline-block;
-  border-radius: 10px; /* Adjust the radius as needed */
-  overflow: hidden;
-  cursor: pointer;
-}
-
-/* Add hover effect if desired */
-.rounded-box:hover {
-  background-color: #e0e0e0; /* Change the color on hover */
-}
-
-.post-footer-wrapper {
-  position: sticky;
-  bottom: 0;
-  width: 100%;
-  background-color: var(--color-primary); /* or your background color */
 }
 
 html {
@@ -290,27 +89,6 @@ html {
      scrollbar appears. `clip` (not `hidden`) avoids turning the root into a
      scroll container, so window scrolling / scrollY stay intact. */
   overflow-x: clip;
-}
-
-/* Ensure the footer stays at the bottom of the viewport */
-footer {
-  z-index: 10; /* Ensures footer is on top */
-}
-
-/* Optionally, add some styling for when PostFooterHome should be visible */
-.post-footer-wrapper {
-  transition: opacity 0.3s ease;
-}
-
-/* styles.css or equivalent */
-
-.homepage-link {
-  color: #ffcc00; /* Example color, adjust as needed */
-  text-decoration: none;
-}
-
-.homepage-link:hover {
-  color: #ff9900; /* Example hover color, adjust as needed */
 }
 
 /* Custom Scrollbar Styles */
@@ -340,55 +118,6 @@ html {
   background: #5fbfff; /* Thumb color on hover */
 }
 
-/*
-Logo cycling
-*/
-
-.carousel {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
-
-.inner-carousel {
-  display: flex;
-  width: 100%;
-}
-
-.carousel-item {
-  flex: 0 0 auto;
-  width: 5%; /* Adjust this value based on the number of items visible */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 10px; /* Space between items */
-}
-
-.carousel-item img {
-  max-width: 45px; /* Adjust size as needed */
-  max-height: 45px; /* Adjust size as needed */
-}
-
-/*
-Hover for home expereinces
-*/
-
-.bg-gradient-hover {
-  color: linear-gradient(
-    157.81deg,
-    #def9fa -43.27%,
-    #bef3f5 -21.24%,
-    #9dedf0 12.19%,
-    #7de7eb 29.82%,
-    #5ce1e6 51.94%,
-    #33bbcf 90.29%
-  );
-}
-
-/*
-Pixel boxes
-*/
-
 /* ============================================================
    MOBILE PAUSE MENU  (full-screen arcade nav, < 768px)
    Rendered by Navbar.jsx through framer-motion (backdrop fade +
@@ -399,8 +128,6 @@ Pixel boxes
    ============================================================ */
 .pause-menu {
   background: rgba(8, 4, 12, 0.9);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
   padding: 24px;
 }
 /* Safety: the overlay is portaled to <body>, so width-gate it in CSS too —
@@ -485,11 +212,6 @@ Pixel boxes
   height: 11px;
   flex: none;
   background: #5ce1e6;
-  box-shadow: 0 0 10px #5ce1e6;
-  animation: pauseBlink 1.4s steps(2) infinite;
-}
-@keyframes pauseBlink {
-  50% { opacity: 0.2; }
 }
 
 /* Big thumb-sized rows (60px tall). */
@@ -563,15 +285,13 @@ Pixel boxes
   height: 46px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #2a2750, #100e22);
+  background: #1b1934;
   border: 3px solid #4a3f72;
   box-shadow: 0 0 0 3px #08040c;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .pause-jack:hover {
   border-color: #5ce1e6;
-  box-shadow: 0 0 0 3px #08040c, 0 0 12px rgba(92, 225, 230, 0.5);
 }
 .pause-jack img {
   width: 20px;
@@ -610,7 +330,8 @@ h1, h2, h3 { letter-spacing: 0.01em !important; }
   box-shadow: 6px 6px 0 rgba(4, 4, 14, 0.55) !important;
   transition: border-color 0.15s steps(3), transform 0.15s steps(3);
 }
-.px-panel:hover { border-color: #5ce1e6 !important; }
+/* Only cards you can click react to the pointer. */
+a.px-panel:hover { border-color: #5ce1e6 !important; transform: translate(-2px, -2px); }
 
 span[class*="rounded-full"][class*="border"] { border-radius: 0; }
 
@@ -622,6 +343,19 @@ span[class*="rounded-full"][class*="border"] { border-radius: 0; }
 }
 .bg-blue-gradient:hover { transform: translateY(2px); box-shadow: 0 3px 0 #17707e !important; }
 .bg-blue-gradient:active { transform: translateY(5px); box-shadow: 0 0 0 #17707e !important; }
+
+/* A plain text link with a comfortable tap area. */
+.px-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #7de7eb;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.px-link:hover { color: #fff; }
 
 :focus-visible { outline: 3px solid #5ce1e6; outline-offset: 3px; }
 
