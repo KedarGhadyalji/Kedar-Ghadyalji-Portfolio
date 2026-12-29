@@ -73,7 +73,7 @@ const CentreBlock = () => {
     >
       <div className={`${styles.flexStart} flex-col xl:px-0`}>
         <div>
-          <p className="text-left font-source-code-pro font-semibold uppercase tracking-[0.25em] text-white text-sm sm:text-base mb-2 pixel-shadow">
+          <p className="text-left font-source-code-pro font-semibold text-white text-sm sm:text-base mb-2 pixel-shadow">
             {hero.eyebrow}
           </p>
           <h1 className="text-left font-source-code-pro font-bold text-white md:mr-10 text-[clamp(36px,11.5vw,80px)] leading-[1.05] mb-3 sm:mb-5 pixel-shadow">

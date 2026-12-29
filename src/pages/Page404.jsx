@@ -17,7 +17,7 @@ const Page404 = () => {
       >
         <motion.div {...pageFade} className="w-full max-w-xl">
           <section className="flex justify-center items-center py-20">
-            <div className="w-full px-panel border border-white/10 bg-[#0b0f1f]/50 p-8 sm:p-12 backdrop-blur-sm text-center">
+            <div className="w-full px-panel p-8 sm:p-12 text-center">
               {/* HTTP Status Code */}
               <h1 className="font-source-code-pro font-black text-[#5ce1e6] text-6xl sm:text-8xl mb-4 pixel-shadow tracking-tight">
                 {notFound.code || "404"}
@@ -25,18 +25,11 @@ const Page404 = () => {
 
               {/* Status Message */}
               <p className="font-source-code-pro font-bold text-white text-lg sm:text-xl mb-2 pixel-shadow">
-                {notFound.message || "Route Not Found"}
+                {notFound.message || "Page not found"}
               </p>
 
-              {/* Sub-explanation narrative */}
-              {notFound.subtitle && (
-                <p className="font-source-code-pro text-xs text-white/50 mb-8 max-w-sm mx-auto leading-relaxed">
-                  {notFound.subtitle}
-                </p>
-              )}
-
               {/* Navigation help description links */}
-              <p className="font-source-code-pro text-xs sm:text-sm leading-relaxed text-white/70 border-t border-white/5 pt-6">
+              <p className="font-source-code-pro text-sm leading-relaxed text-white/70 border-t border-white/5 pt-6">
                 {notFound.before}
                 <Link
                   to={notFound.linkTo || "/"}

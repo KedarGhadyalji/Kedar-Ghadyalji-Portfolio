@@ -1,7 +1,7 @@
 /**
  * What: all home-page content — hero copy, post-footer intro, "What I Do"
- * cards, tech-stack carousel, section-divider banners, contact band, and the
- * closing "keep exploring" cards.
+ * cards, tech-stack inventory, section-divider banners, contact band, and the
+ * closing links.
  * Data from: hardcoded copy below; icons from react-icons/lucide-react.
  * Used by: src/pages/Home.jsx and the components under
  * src/components/PostFooterComponents/ (CentreBlock, AboutCapabilities,
@@ -26,7 +26,6 @@ import {
 import { FaCode, FaJava, FaCss3Alt } from "react-icons/fa";
 import { TbBrandCSharp } from "react-icons/tb";
 import { Server, Zap, BrainCircuit, ShieldAlert } from "lucide-react";
-import { FiUser, FiBriefcase, FiFolder } from "react-icons/fi";
 
 // Hero (CentreBlock). `titles` rotate in the typing animation; `name.nick` is
 // the highlighted nickname shown in quotes. The component renders `prefix + title`,
@@ -36,6 +35,7 @@ export const hero = {
   eyebrow: "Hello, I'm",
   name: { first: "KEDAR", last: "GHADYALJI" },
   prefix: "I am",
+  location: "B.Tech AI & Data Science student in Mumbai",
   titles: [
     " an AI Engineer",
     " a Full-Stack Developer",
@@ -44,58 +44,54 @@ export const hero = {
   ],
 };
 
-// Label on the "View more" button under the home highlights.
-export const featuredCta = "View more";
-
-// "View full experience" button below the career timeline — bridges the
+// "View full experience" link below the career timeline — bridges the
 // home post-footer's Experience section to the full Experience page.
 export const experienceCta = {
   label: "View full experience",
   to: "/experience",
 };
 
-// "View projects in detail" button below the featured-work list — bridges
+// "View projects in detail" link below the featured-work list — bridges
 // the home post-footer's Projects section to the full Projects page.
 export const projectsCta = {
   label: "View projects in detail",
   to: "/projects",
 };
 
-// Post-footer intro band (AboutHomePage).
+// Post-footer intro band (AboutCapabilities).
 export const aboutIntro = {
-  title: "Turning complex problems into elegant, functional reality.",
-  body: "I am a Software Engineer focused on building high-performance systems where architectural integrity meets seamless user experience.",
-  ctaLabel: "Learn more",
+  title: "I build web apps, developer tools and ML features.",
+  body: "B.Tech student in Artificial Intelligence and Data Science at K J Somaiya Institute of Technology, with two software internships behind me.",
+  ctaLabel: "More about me",
   ctaTo: "/about",
 };
 
-// "What I Do" numbered capability index on the home page.
+// "What I Do" list on the home page. Each line names something actually built.
 export const whatIDo = {
-  heading: "What I Do",
-  subtitle: "Engineering High-Performance Digital Ecosystems",
+  heading: "What I do",
   cards: [
     {
-      title: "Full-Stack Dev",
+      title: "Full-stack apps",
       description:
-        "Scalable MERN applications: optimized schemas, robust REST APIs, and fast, state-driven UI.",
+        "A MERN resume builder, a Next.js code runner and a FastAPI + React screening platform.",
       logo: Server,
     },
     {
-      title: "Real-Time Logic",
+      title: "ML features",
       description:
-        "Instant, bi-directional server communication using WebSockets, event logic, and Socket.io.",
-      logo: Zap,
-    },
-    {
-      title: "Intelligent Apps",
-      description:
-        "Integrating smart parsing, evaluation algorithms, and context-aware tools into core products.",
+        "XGBoost stress assessment with SHAP explanations, a hybrid chat assistant and LLM features with a non-LLM fallback.",
       logo: BrainCircuit,
     },
     {
-      title: "Secure Code",
+      title: "Developer tools",
       description:
-        "Defensive web programming: proactive client-side rate limiters, honeypots, and secure webhooks.",
+        "A VS Code extension, a Git implementation in Python and the ZeroBucket image storage packages.",
+      logo: Zap,
+    },
+    {
+      title: "Testing and security",
+      description:
+        "900+ backend tests on one project, rotating refresh tokens, rate limits and content-based upload checks.",
       logo: ShieldAlert,
     },
   ],
@@ -107,135 +103,134 @@ export const whatIDo = {
 // `where` is the text shown in the hover tooltip (where the skill was used).
 
 export const techStack = {
-  heading: "Tech Stack",
-  subtitle:
-    "Tools and technologies I use to build secure, scalable applications",
+  heading: "Inventory",
+  subtitle: "Pick an item to see where I used it.",
   items: [
     {
       name: "C",
       logo: FaCode,
       color: "#A8B9CC",
       where:
-        "Low-level logic, procedural programming fundamentals, and system analysis.",
+        "Coursework and a C bootcamp.",
     },
     {
       name: "C++",
       logo: SiCplusplus,
       color: "#00599C",
       where:
-        "Object-oriented programming paradigms, memory management, and data structures.",
+        "Data structures and algorithms practice.",
     },
     {
       name: "C#",
       logo: TbBrandCSharp,
       color: "#239120",
       where:
-        "Application architecture, software design patterns, and cross-platform desktop development.",
+        "A C# masterclass, and one of the languages in my code runner.",
     },
     {
       name: "Java",
       logo: FaJava,
       color: "#007396",
       where:
-        "Enterprise-level backend logic, clean code architecture, and multi-paradigm design.",
+        "Java coursework, and one of the languages in my code runner.",
     },
     {
       name: "Python",
       logo: SiPython,
       color: "#3776AB",
       where:
-        "Scripting automation, backend algorithms, analytics tools, and procedural application design.",
+        "Git implementation, ZeroBucket, the resume analyser and the screening platform.",
     },
     {
       name: "SQL",
       logo: SiDatabricks,
       color: "#4479A1",
       where:
-        "Relational database design, query optimization, data preprocessing, and analytics dashboards.",
+        "ZeroBucket stores images in PostgreSQL.",
     },
     {
       name: "React Native",
       logo: SiReact,
       color: "#61DAFB",
       where:
-        "Cross-platform mobile client design, components lifecycle hooks, and rendering state optimization.",
+        "Genie, a mobile AI agent app.",
     },
     {
       name: "React",
       logo: SiReact,
       color: "#61DAFB",
       where:
-        "Interactive SPA interfaces, custom state management hooks, and this portfolio.",
+        "The resume builder, the screening platform and this portfolio.",
     },
     {
       name: "JavaScript",
       logo: SiJavascript,
       color: "#F7DF1E",
       where:
-        "Core logical engineering across full-stack applications and asynchronous flows.",
+        "The MERN resume builder and this portfolio.",
     },
     {
       name: "TypeScript",
       logo: SiTypescript,
       color: "#3178C6",
       where:
-        "Type-safe application layers, explicit structural mapping, and predictable production deployments.",
+        "The Tailwind auto-fix extension and AnalyzedCV.",
     },
     {
       name: "HTML",
       logo: SiHtml5,
       color: "#E34F26",
       where:
-        "Structuring semantic document typography, layout elements, and form layers.",
+        "Every web project here.",
     },
     {
       name: "CSS",
       logo: FaCss3Alt,
       color: "#1572B6",
       where:
-        "Custom root design layout setups, structural transitions, and typography variables.",
+        "Every web project here.",
     },
     {
       name: "Tailwind CSS",
       logo: SiTailwindcss,
       color: "#06B6D4",
       where:
-        "Designing fast, responsive styling architectures and maintaining theme design tokens.",
+        "This portfolio, and a VS Code extension that fixes its warnings.",
     },
     {
       name: "MongoDB",
       logo: SiMongodb,
       color: "#47A248",
       where:
-        "Database architecture modeling, optimized document aggregation pipelines, and storage.",
+        "The resume builder.",
     },
     {
       name: "Git",
       logo: SiGit,
       color: "#F05032",
       where:
-        "Local repository lifecycle management, commit staging, and workspace branch tracking.",
+        "I rebuilt its core commands in Python.",
     },
     {
       name: "GitHub",
       logo: SiGithub,
       color: "#181717",
       where:
-        "Version control lifecycle, granular access setups, and code workspace deployment tracking.",
+        "My projects, with GitHub Actions CI on the code runner.",
     },
     {
       name: "Postman",
       logo: SiPostman,
       color: "#FF6C37",
       where:
-        "API diagnostic validation, integration load routines, and secure payload checks.",
+        "Testing REST APIs.",
     },
     {
       name: "Vercel",
       logo: SiVercel,
       color: "#000000",
       where:
-        "Production cloud deployment, serverless hosting, and optimization configurations.",
+        "Hosting this portfolio.",
     },
   ],
 };
@@ -267,45 +262,17 @@ export const sectionDividers = {
   },
 };
 
-// Closing contact band that opens the 03 section — a centered call to reach out,
-// sitting above the "Keep exploring" navigation cards.
+// Closing contact band: the one button on the home page.
 export const contactBand = {
   heading: "Let's work together",
-  body: "Available for software engineering opportunities. Let's connect and build reliable solutions.",
+  body: "I am open to software engineering roles and internships.",
   ctaLabel: "Get in touch",
   ctaTo: "/contact",
 };
 
-// The last band on the home page, sending visitors to the three main
-// destinations (who I am → what I've done → reach out). Rendered as compact
-// navigation cards beneath the contact band.
-export const keepExploring = {
-  eyebrow: "Next Steps",
-  heading: "Continue the Journey",
-  cards: [
-    {
-      logo: FiUser,
-      title: "About Me",
-      description:
-        "A closer look at my certifications, philosophy, and tech domain focus.",
-      ctaLabel: "View profile",
-      to: "/about",
-    },
-    {
-      logo: FiBriefcase,
-      title: "My Experience",
-      description:
-        "A comprehensive timeline of my technical roles and project metrics.",
-      ctaLabel: "View timeline",
-      to: "/experience",
-    },
-    {
-      logo: FiFolder,
-      title: "My Projects",
-      description:
-        "A closer look at the tools, apps, and experiments I've built.",
-      ctaLabel: "View projects",
-      to: "/projects",
-    },
-  ],
-};
+// Plain links under the contact band.
+export const keepExploring = [
+  { title: "About me", to: "/about" },
+  { title: "Experience", to: "/experience" },
+  { title: "Projects", to: "/projects" },
+];

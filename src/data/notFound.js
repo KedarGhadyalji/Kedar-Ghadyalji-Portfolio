@@ -5,11 +5,9 @@
  */
 export const notFound = {
   code: "404",
-  message: "Route Not Found",
-  subtitle:
-    "The resource you are looking for has been re-indexed, moved, or never existed.",
-  before: "Let's get you back to stable production. Head over to the ",
-  linkText: "homepage",
+  message: "Page not found",
+  before: "There is nothing at this address. Go to the ",
+  linkText: "home page",
   linkTo: "/",
-  after: " to find what you need.",
+  after: ".",
 };
