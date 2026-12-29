@@ -9,17 +9,18 @@ Welcome to my website! This project showcases my portfolio, projects, and more.
 - **Vite** – fast dev server and bundler.
 - **React** – UI library.
 - **Framer Motion** – animation library for React.
-- **EmailJS** – send emails from the contact form.
+- **Vercel function** (`api/contact.js`) – forwards contact form messages to Discord.
 - **TailwindCSS** – utility-first CSS framework.
 
 ## Run locally
 
 ```bash
 npm install
+cp .env.example .env   # then add your Discord webhook URL
 npm run dev
 ```
 
-See [documentation/run.md](documentation/run.md) for all scripts.
+Other scripts: `npm run lint`, `npm run build`, `npm run preview`.
 
 ## Project structure
 
@@ -27,8 +28,8 @@ See [documentation/run.md](documentation/run.md) for all scripts.
 src/
   data/         <- single source of truth for content (edit these)
     projects.js     all projects + per-view flags
-    experience.js   the career list
-    siteConfig.js   nav links, social links, hero titles, per-page backgrounds
+    homeShowcase.js the career list
+    siteConfig.js   nav links, social links, per-page backgrounds
   components/   reusable UI (Navbar, Footer, ProjectCard, ...)
   pages/        one file per route (Home, About, Experience, Projects, Contact, 404)
   assets/       images, video, audio
@@ -37,8 +38,7 @@ src/
 ### Adding a project
 
 Add **one object** to the `projects` array in [src/data/projects.js](src/data/projects.js)
-and set where it appears with the flags `showOnExperience`, `showOnProjects`, and `featured`.
-The Experience page, the Projects page cards, and the home highlights all read from this one list.
+and set its `tier`: `featured` (large card, also on the home page), `more` or `short`.
 
 ### Adding a page
 
@@ -48,6 +48,5 @@ in the same file to show it in the navbar.
 
 ## Deployment
 
-Pushing to `main` builds and deploys automatically via GitHub Actions.
-See [documentation/deployment.md](documentation/deployment.md) (includes the one-time
-Pages setting and how to switch to a custom domain).
+Vercel builds and deploys on every push to `main`. Set `DISCORD_WEBHOOK_URL` in the
+Vercel project settings.
