@@ -7,33 +7,32 @@
 import { contactInfo } from "./siteConfig";
 
 export const contactPage = {
-  eyebrow: "Say Hello",
   heading: "Contact Me",
   intro:
-    "I'm always open to discussing new opportunities, open-source projects, or web engineering workflows. Fill out the form below and it'll land directly in my inbox — no email client required.",
+    "Ask about a role, an internship or one of my projects. The form reaches me directly, so you do not need an email app.",
 
-  // Message form. Submits to a Discord webhook (see src/pages/Contact.jsx)
-  // rather than a backend of its own, with basic client-side rate limiting.
+  // Message form. Sends to api/contact.js, which forwards it to Discord.
   form: {
+    heading: "Send a message",
     fields: {
-      name: { label: "Full Name", placeholder: "Your name" },
-      email: { label: "Email Address", placeholder: "your_email@domain.com" },
+      name: { label: "Full name", placeholder: "Your name" },
+      email: { label: "Email address", placeholder: "your_email@domain.com" },
       message: {
         label: "Message",
         placeholder: "What are you looking to build?",
       },
     },
-    submitLabel: "Send Message",
-    submitLabelLoading: "Transmitting…",
+    submitLabel: "Send message",
+    submitLabelLoading: "Sending…",
     // {seconds}/{hours} tokens are replaced with the live countdown value.
     messages: {
-      success: "Message sent! It'll land directly to me.",
+      success: "Message sent.",
       cooldown:
-        "Please wait {seconds}s before sending another message (anti-spam cooldown).",
+        "Please wait {seconds}s before sending another message.",
       lockout:
-        "Daily message limit reached — access is limited for {hours}h before you can send another. This basic rate limiting is intentional, not a bug.",
+        "Daily message limit reached. You can send again in {hours}h.",
       error:
-        "Something went wrong sending that — please try again, or reach out via LinkedIn instead.",
+        "Your message was not sent. Try again, or reach me on LinkedIn.",
     },
   },
 
@@ -63,6 +62,6 @@ export const contactPage = {
         href: "https://www.linkedin.com/in/kedar-ghadyalji-98b7a6341",
       },
     ],
-    resumeCta: { label: "Download Resume", href: contactInfo.resumeUrl },
+    resumeCta: { label: "Download resume", href: contactInfo.resumeUrl },
   },
 };

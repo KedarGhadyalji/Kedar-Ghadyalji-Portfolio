@@ -1,14 +1,9 @@
 /**
- * What: the Contact page — hero copy, a message form that posts to a
- * Discord webhook (with basic client-side rate limiting), and an identity
- * card with contact channels (copy-to-clipboard email, GitHub, LinkedIn)
- * plus a resume download button in the card's footer. The two cards sit in
- * an equal-width grid so they stay visually balanced regardless of content
- * length.
+ * What: the Contact page: a message form (sent through api/contact.js, with a
+ * simple client-side rate limit) and a card with email, GitHub, LinkedIn and
+ * the resume.
  * Data from: src/data/contact.js (contactPage) and src/data/siteConfig.js
- * (brand, contactInfo). The webhook URL itself comes from the
- * VITE_DISCORD_WEBHOOK_URL environment variable (see .env.example) — never
- * hardcode it here.
+ * (contactInfo).
  * Used by: src/App.jsx, lazy-loaded on the /contact route.
  */
 import { useState } from "react";
@@ -16,14 +11,12 @@ import { motion } from "framer-motion";
 import { Send, CheckCircle, ShieldAlert, AlertTriangle, Copy } from "lucide-react";
 import { contactPage } from "../data/contact";
 import { pageFade } from "../utils/motion";
-import { brand, contactInfo } from "../data/siteConfig";
+import { contactInfo } from "../data/siteConfig";
+import Kedar from "/Kedar.png";
 import useCopyToast from "../hooks/useCopyToast";
 import CopyToast from "../components/CopyToast";
 
-const EYEBROW =
-  "font-source-code-pro text-sm font-bold uppercase tracking-[0.3em] text-[#5ce1e6] pixel-shadow";
-const CARD =
-  "flex h-full flex-col px-panel border border-white/10 bg-[#0b0f1f]/50 p-6 backdrop-blur-md transition-all duration-300 hover:border-[#5ce1e6]/30 hover:shadow-[0_4px_24px_rgba(92,225,230,0.05)]";
+const CARD = "px-panel flex h-full flex-col p-6 text-left";
 
 const ICONS = {
   email: (
@@ -68,7 +61,7 @@ const fillTemplate = (template, tokens) =>
   );
 
 const Contact = () => {
-  const { eyebrow, heading, intro, form, card } = contactPage;
+  const { heading, intro, form, card } = contactPage;
   const { copied, copy } = useCopyToast();
 
   const [formData, setFormData] = useState({
@@ -118,31 +111,13 @@ const Contact = () => {
     setStatus({ type: null, message: "" });
 
     try {
-      const webhookUrl = import.meta.env.VITE_DISCORD_WEBHOOK_URL;
-      if (!webhookUrl) {
-        throw new Error("Missing VITE_DISCORD_WEBHOOK_URL");
-      }
-
-      const response = await fetch(webhookUrl, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          embeds: [
-            {
-              title: "New portfolio message",
-              color: 0x5ce1e6,
-              fields: [
-                { name: "Name", value: formData.name, inline: true },
-                { name: "Email", value: formData.email, inline: true },
-                { name: "Message", value: formData.message },
-              ],
-              footer: { text: `Sent ${new Date().toLocaleString()}` },
-            },
-          ],
-        }),
+        body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error("Webhook request failed");
+      if (!response.ok) throw new Error("Contact request failed");
 
       localStorage.setItem("kg_last_sent", String(now));
 
@@ -192,11 +167,10 @@ const Contact = () => {
     <motion.div {...pageFade} className="mx-auto w-full max-w-[1024px] px-6 py-12">
       {/* Full-width header, above the two-column grid. */}
       <section className="mb-10 text-left">
-        <p className={EYEBROW}>{eyebrow}</p>
-        <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-white pixel-shadow sm:text-6xl">
+        <h1 className="text-4xl text-white pixel-shadow sm:text-6xl">
           {heading}
         </h1>
-        <p className="mt-6 max-w-2xl font-source-code-pro text-sm leading-relaxed text-white/70 sm:text-base">
+        <p className="mt-3 max-w-2xl font-source-code-pro text-sm leading-relaxed text-white/80 sm:text-base">
           {intro}
         </p>
       </section>
@@ -206,8 +180,8 @@ const Contact = () => {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {/* Left: message form */}
         <div className={CARD}>
-          <h2 className="mb-5 font-source-code-pro text-xs font-bold uppercase tracking-wider text-[#5ce1e6]/60">
-            Send a message
+          <h2 className="mb-5 text-2xl text-white">
+            {form.heading}
           </h2>
           <form
             onSubmit={handleSubmit}
@@ -215,44 +189,52 @@ const Contact = () => {
           >
             <div className="space-y-5">
               <div className="space-y-1.5">
-                <label className="font-source-code-pro text-xs font-bold uppercase tracking-widest text-white/60">
+                <label htmlFor="contact-name" className="text-sm text-white/80">
                   {form.fields.name.label}
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
+                  autoComplete="name"
+                  maxLength={80}
                   required
                   placeholder={form.fields.name.placeholder}
                   value={formData.name}
                   onChange={handleChange("name")}
-                  className="w-full rounded-xl border border-white/10 bg-[#0b0f1f]/50 px-4 py-3 font-source-code-pro text-sm text-white outline-none transition-all placeholder:text-white/30 focus:border-[#5ce1e6] focus:ring-2 focus:ring-[#5ce1e6]/20"
+                  className="w-full border-2 border-[#3b4176] bg-[#0b0f1f] px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-[#5ce1e6]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-source-code-pro text-xs font-bold uppercase tracking-widest text-white/60">
+                <label htmlFor="contact-email" className="text-sm text-white/80">
                   {form.fields.email.label}
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
+                  autoComplete="email"
+                  maxLength={120}
                   required
                   placeholder={form.fields.email.placeholder}
                   value={formData.email}
                   onChange={handleChange("email")}
-                  className="w-full rounded-xl border border-white/10 bg-[#0b0f1f]/50 px-4 py-3 font-source-code-pro text-sm text-white outline-none transition-all placeholder:text-white/30 focus:border-[#5ce1e6] focus:ring-2 focus:ring-[#5ce1e6]/20"
+                  className="w-full border-2 border-[#3b4176] bg-[#0b0f1f] px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-[#5ce1e6]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-source-code-pro text-xs font-bold uppercase tracking-widest text-white/60">
+                <label htmlFor="contact-message" className="text-sm text-white/80">
                   {form.fields.message.label}
                 </label>
                 <textarea
+                  id="contact-message"
                   rows={5}
+                  maxLength={1000}
                   required
                   placeholder={form.fields.message.placeholder}
                   value={formData.message}
                   onChange={handleChange("message")}
-                  className="w-full resize-none rounded-xl border border-white/10 bg-[#0b0f1f]/50 px-4 py-3 font-source-code-pro text-sm text-white outline-none transition-all placeholder:text-white/30 focus:border-[#5ce1e6] focus:ring-2 focus:ring-[#5ce1e6]/20"
+                  className="w-full resize-none border-2 border-[#3b4176] bg-[#0b0f1f] px-4 py-3 text-base text-white placeholder:text-white/50 focus:border-[#5ce1e6]"
                 />
               </div>
             </div>
@@ -261,7 +243,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-gradient px-6 py-3.5 font-source-code-pro text-sm font-bold text-black transition-all duration-200 hover:shadow-[0_0_24px_rgba(92,225,230,0.4)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 bg-blue-gradient min-h-[44px] px-6 py-3 text-lg text-black disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isLoading ? (
                   form.submitLabelLoading
@@ -272,14 +254,16 @@ const Contact = () => {
                 )}
               </button>
 
+              <div role="status" aria-live="polite">
               {status.type && (
                 <div
-                  className={`flex items-start gap-3 rounded-xl border p-4 font-source-code-pro text-xs leading-relaxed sm:text-sm ${STATUS_STYLES[status.type]}`}
+                  className={`flex items-start gap-3 border-2 p-4 font-source-code-pro text-xs leading-relaxed sm:text-sm ${STATUS_STYLES[status.type]}`}
                 >
                   {STATUS_ICONS[status.type]}
                   <p>{status.message}</p>
                 </div>
               )}
+              </div>
             </div>
           </form>
         </div>
@@ -287,31 +271,31 @@ const Contact = () => {
         {/* Right: identity card */}
         <div className={CARD}>
           <div className="flex items-center gap-4 border-b border-white/5 pb-5">
-            <div className="grid h-14 w-14 flex-none place-items-center overflow-hidden rounded-xl border border-white/10 bg-[#0b0f1f]">
+            <div className="grid h-14 w-14 flex-none place-items-center overflow-hidden border border-white/10 bg-[#0b0f1f]">
               <img
-                src={brand.logo}
+                src={Kedar}
                 alt=""
-                className="h-full w-full rounded-xl object-cover"
+                className="h-full w-full object-cover"
               />
             </div>
             <div className="min-w-0 text-left">
               <p className="font-source-code-pro text-xl font-bold leading-tight text-white">
                 {card.name}
               </p>
-              <p className="mt-0.5 font-source-code-pro text-xs text-white/50">
+              <p className="mt-0.5 font-source-code-pro text-xs text-white/70">
                 {card.location}
               </p>
             </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-[#5ce1e6]/25 bg-[#5ce1e6]/[0.03] px-4 py-2.5 text-left">
-            <span className="h-2 w-2 flex-none rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+          <div className="mt-4 flex items-center gap-2.5 border border-[#5ce1e6]/25 bg-[#5ce1e6]/[0.03] px-4 py-2.5 text-left">
+            <span className="h-2 w-2 flex-none bg-emerald-400" />
             <span className="font-source-code-pro text-xs text-white/80">
               {card.status}
             </span>
           </div>
 
-          <p className="mb-3 mt-6 text-left font-source-code-pro text-xs font-bold uppercase tracking-wider text-[#5ce1e6]/60">
+          <p className="mb-3 mt-6 text-left text-base text-white/80">
             {card.channelsHeading}
           </p>
           <div className="flex flex-1 flex-col gap-2">
@@ -321,20 +305,20 @@ const Contact = () => {
                   key={ch.label}
                   type="button"
                   onClick={() => copy(ch.value)}
-                  className="group flex items-center gap-3.5 rounded-xl border border-white/5 bg-white/[0.01] p-3 text-left transition-all duration-200 hover:border-[#5ce1e6]/40 hover:bg-[#5ce1e6]/5"
+                  className="group flex items-center gap-3.5 border border-white/5 bg-white/[0.01] p-3 text-left transition-all duration-200 hover:border-[#5ce1e6]/40 hover:bg-[#5ce1e6]/5"
                 >
-                  <span className="grid h-10 w-10 flex-none place-items-center rounded-lg border border-white/10 bg-[#0b0f1f] text-[#5ce1e6] transition-colors group-hover:border-[#5ce1e6]/30">
+                  <span className="grid h-10 w-10 flex-none place-items-center border border-white/10 bg-[#0b0f1f] text-[#5ce1e6] transition-colors group-hover:border-[#5ce1e6]/30">
                     {ICONS.email}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <span className="block font-source-code-pro text-[10px] font-bold uppercase tracking-wider text-white/40 transition-colors group-hover:text-[#5ce1e6]/70">
+                    <span className="block font-source-code-pro text-xs text-white/70 transition-colors group-hover:text-[#5ce1e6]/70">
                       {ch.label}
                     </span>
                     <span className="block truncate font-source-code-pro text-xs text-white/80 transition-colors group-hover:text-white sm:text-sm">
                       {ch.value}
                     </span>
                   </div>
-                  <Copy className="h-4 w-4 flex-none text-white/25 transition-colors group-hover:text-[#5ce1e6]" />
+                  <Copy className="h-4 w-4 flex-none text-white/75 transition-colors group-hover:text-[#5ce1e6]" />
                 </button>
               ) : (
                 <a
@@ -342,13 +326,13 @@ const Contact = () => {
                   href={ch.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3.5 rounded-xl border border-white/5 bg-white/[0.01] p-3 text-left transition-all duration-200 hover:border-[#5ce1e6]/40 hover:bg-[#5ce1e6]/5"
+                  className="group flex items-center gap-3.5 border border-white/5 bg-white/[0.01] p-3 text-left transition-all duration-200 hover:border-[#5ce1e6]/40 hover:bg-[#5ce1e6]/5"
                 >
-                  <span className="grid h-10 w-10 flex-none place-items-center rounded-lg border border-white/10 bg-[#0b0f1f] text-[#5ce1e6] transition-colors group-hover:border-[#5ce1e6]/30">
+                  <span className="grid h-10 w-10 flex-none place-items-center border border-white/10 bg-[#0b0f1f] text-[#5ce1e6] transition-colors group-hover:border-[#5ce1e6]/30">
                     {ICONS[ch.type]}
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-source-code-pro text-[10px] font-bold uppercase tracking-wider text-white/40 transition-colors group-hover:text-[#5ce1e6]/70">
+                    <span className="block font-source-code-pro text-xs text-white/70 transition-colors group-hover:text-[#5ce1e6]/70">
                       {ch.label}
                     </span>
                     <span className="block truncate font-source-code-pro text-xs text-white/80 transition-colors group-hover:text-white sm:text-sm">
@@ -360,13 +344,12 @@ const Contact = () => {
             )}
           </div>
 
-          {/* Card footer: resume download */}
           {card.resumeCta?.href && (
             <a
               href={card.resumeCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-blue-gradient px-4 py-3 font-source-code-pro text-sm font-bold text-black transition-all duration-200 hover:shadow-[0_0_20px_rgba(92,225,230,0.35)]"
+              className="px-link self-start"
             >
               {card.resumeCta.label}
             </a>
