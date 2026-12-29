@@ -1,6 +1,6 @@
 /**
  * What: the root layout — per-route background/overlay, navbar, footer,
- * the route table, the floating "Kirby" mascot, and the home-only
+ * the route table, the floating robot companion, and the home-only
  * post-footer (cave scene + PostFooterHome). Every route renders inside
  * this shell.
  * Data from: src/data/siteConfig.js (pageConfig for background/overlay per
@@ -27,7 +27,8 @@ import "./index.css";
 
 import Home from "./pages/Home";
 import { Navbar, Footer, PostFooterHome, CaveStalactites } from "./components";
-import { kirbyfloating, rocks, grass, japanese_town } from "./assets";
+import { rocks, grass, japanese_town } from "./assets";
+import RobotMascot from "./components/RobotMascot";
 import useDocumentMeta from "./hooks/useDocumentMeta";
 import {
   pageConfig,
@@ -152,7 +153,6 @@ const AppContent = () => {
   // Per-route appearance comes from a single config map (see data/siteConfig.js).
   const {
     background: backgroundImage,
-    showOverlay,
     darken,
     isHome: isHomePage,
   } = pageConfig[location.pathname] ?? DEFAULT_PAGE;
@@ -166,10 +166,10 @@ const AppContent = () => {
 
   const postFooterRef = useRef(null);
 
-  // Kirby (the floating mascot) is positioned imperatively via this ref — on both
+  // The robot companion is positioned imperatively via this ref — on both
   // desktop (cursor-follow) and mobile (rAF drift) — so neither cursor moves nor
   // scrolling ever trigger a React re-render of the whole app.
-  const kirbyRef = useRef(null);
+  const robotRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
 
   const scrollToPostFooter = () => {
@@ -182,20 +182,20 @@ const AppContent = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Desktop: Kirby trails the cursor. Write straight to the DOM on mousemove /
+  // Desktop: the robot trails the cursor. Write straight to the DOM on mousemove /
   // scroll instead of through state — no per-event re-render. `top` is a document
-  // coordinate (clientY + scrollY) so he stays under the cursor as the page scrolls.
-  // useLayoutEffect places him before first paint (no top-left flash).
+  // coordinate (clientY + scrollY) so it stays under the cursor as the page scrolls.
+  // useLayoutEffect places it before first paint (no top-left flash).
   useLayoutEffect(() => {
     if (isMobile) return undefined;
-    const el = kirbyRef.current;
+    const el = robotRef.current;
     if (!el) return undefined;
 
     let clientX = 0;
     let clientY = 0;
     const place = () => {
-      el.style.left = `${clientX + 10}px`;
-      el.style.top = `${clientY + window.scrollY + 35}px`;
+      el.style.left = `${clientX + 45}px`;
+      el.style.top = `${clientY + window.scrollY + 50}px`;
     };
     el.style.transform = "translate(-50%, -50%)";
     el.style.opacity = "0";
@@ -224,18 +224,18 @@ const AppContent = () => {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  // Mobile "alive" Kirby. A single rAF loop blends three behaviors and writes the
+  // Mobile: the robot drifts on its own. A single rAF loop blends three behaviors and writes the
   // result straight to the DOM (no per-frame React re-render):
   //   • idle drift  — slow horizontal sine sweep + a slower vertical bob, with
-  //                   tilt/stretch from horizontal velocity so he floats (not slides);
+  //                   tilt/stretch from horizontal velocity so it floats (not slides);
   //   • scroll      — each scroll burst gives an occasional "puff up" pulse;
-  //   • tap/drag    — pointer down/move pulls him toward the touch point, then he
+  //   • tap/drag    — pointer down/move pulls it toward the touch point, then it
   //                   eases back into idle drift ~1s after the last touch.
   // Pointer events cover both touch and mouse, so a click on a narrow laptop
   // window attracts him too — handy for testing without a touchscreen.
   useLayoutEffect(() => {
     if (!isMobile) return undefined;
-    const el = kirbyRef.current;
+    const el = robotRef.current;
     if (!el) return undefined;
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -249,7 +249,7 @@ const AppContent = () => {
     let start;
     let raf;
 
-    // Place him immediately so there's no first-frame flash at the origin.
+    // Place it immediately so there's no first-frame flash at the origin.
     el.style.left = `${pos.x}px`;
     el.style.top = `${pos.y + window.scrollY}px`;
     el.style.transform = "translate(-50%, -50%)";
@@ -301,7 +301,7 @@ const AppContent = () => {
       pos.x += (tx - pos.x) * ease;
       pos.y += (ty - pos.y) * ease;
 
-      // Horizontal velocity → tilt + squash/stretch (he rounds out at the turns).
+      // Horizontal velocity → tilt + squash/stretch (it rounds out at the turns).
       const vx = pos.x - prevX;
       prevX = pos.x;
       const rot = clamp(vx * 1.1, -10, 10);
@@ -331,7 +331,7 @@ const AppContent = () => {
 
   return (
     <div className="relative">
-      {/* Floating GIF */}
+      {/* Robot companion */}
       <div
         aria-hidden="true"
         style={{
@@ -345,26 +345,16 @@ const AppContent = () => {
           zIndex: 5,
         }}
       >
-        <img
-          ref={kirbyRef}
-          src={kirbyfloating}
-          alt=""
-          decoding="async"
+        <div
+          ref={robotRef}
           style={{ position: "absolute", willChange: "left, top, transform" }}
-          className="w-16 h-16"
-        />
+        >
+          <RobotMascot />
+        </div>
       </div>
 
-      {/* Conditionally render animations and teal div on home page */}
-      {showOverlay && (
-        <div
-          className="absolute inset-0 bg-gradient-to-br from-purple-800 to-teal-400 opacity-50"
-          style={{ zIndex: 1 }}
-        />
-      )}
-
       {/* Optional per-route darkening veil (set `darken` in siteConfig). Sits above
-          the gradient overlay but below page content so the whole scene reads darker. */}
+          the background but below page content so the whole scene reads darker. */}
       {darken && (
         <div
           className="absolute inset-0"
@@ -480,13 +470,13 @@ const AppContent = () => {
               {isHomePage && (
                 <button
                   onClick={scrollToPostFooter}
-                  className="flex sm:flex"
+                  className="flex min-h-[44px] items-center px-3 sm:px-0"
                 >
                   <p className="text-white text-base font-semibold pr-2 pixel-shadow">
                     Scroll down
                   </p>
                   <svg
-                    className="w-5 h-5 text-white animate-bounce"
+                    className="w-5 h-5 text-white"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="none"
@@ -535,11 +525,6 @@ const AppContent = () => {
                 backgroundAttachment: "fixed",
               }}
             >
-              <div
-                className="absolute inset-0 bg-gradient-to-br from-purple-800 to-teal-400 opacity-50"
-                style={{ zIndex: 0 }}
-              />
-
               <div className="relative flex flex-col w-full items-center">
                 {/* Stalactites hang from the dirt footer into the cave, fading from
                     dirt-brown at the ground to cave-rock at the tips — the transition
@@ -550,7 +535,7 @@ const AppContent = () => {
                     post-footer wrapper (which is `relative`) so it does NOT leak up and
                     darken the hero / mountain background above. */}
                 <div
-                  className="absolute inset-0 bg-[#08040c]/35"
+                  className="absolute inset-0 bg-[#08040c]/65"
                   style={{ zIndex: 0 }}
                 />
                 {/* Match the About page's content width so the home post-footer
@@ -571,8 +556,8 @@ const AppContent = () => {
                     backgroundPosition: "center",
                     height: 130,
                     alignItems: "flex-end",
-                    // Sit above the cursor-following Kirby layer (zIndex 5) so the
-                    // rocks occlude it — Kirby "disappears" behind the ground here.
+                    // Sit above the cursor-following the robot layer (zIndex 5) so the
+                    // rocks occlude it — the robot "disappears" behind the ground here.
                     position: "relative",
                     zIndex: 6,
                   }}
@@ -589,10 +574,10 @@ const AppContent = () => {
                       <div className="flex justify-center mb-2 sm:mb-0">
                         <button
                           onClick={scrollToTop}
-                          className="flex items-center"
+                          className="flex min-h-[44px] items-center"
                         >
                           <svg
-                            className="w-5 h-5 text-white animate-bounce"
+                            className="w-5 h-5 text-white"
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 24 24"
                             fill="none"

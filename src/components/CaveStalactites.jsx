@@ -165,8 +165,8 @@ const CaveStalactites = () => (
     className="relative w-full pointer-events-none select-none"
     style={{
       height: TILE_H,
-      // Sit above the cursor-following Kirby layer (zIndex 5 in App.jsx) so the
-      // nubs occlude it — Kirby slips behind the ground here, matching the rocks
+      // Sit above the cursor-following robot layer (zIndex 5 in App.jsx) so the
+      // nubs occlude it: the robot slips behind the ground here, matching the rocks
       // footer below. Stays under the post-footer content (zIndex 10).
       zIndex: 6,
       backgroundImage: `url("${DATA_URI}")`,
