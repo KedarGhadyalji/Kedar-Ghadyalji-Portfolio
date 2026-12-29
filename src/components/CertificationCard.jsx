@@ -11,7 +11,7 @@ const CertificationCard = ({ certification }) => {
   const { image, title, issuer, month, year, credentialUrl } = certification;
 
   return (
-    <div className="flex flex-col overflow-hidden px-panel border border-white/10 bg-[#0b0f1f]/40 transition-all duration-200 hover:-translate-y-1 hover:border-[#5ce1e6] hover:shadow-[0_0_28px_rgba(92,225,230,0.45)]">
+    <div className="px-panel flex flex-col overflow-hidden">
       <div className="relative aspect-video w-full flex-none overflow-hidden border-b border-white/10 bg-[#0b0f1f]">
         {image ? (
           <img
@@ -22,8 +22,8 @@ const CertificationCard = ({ certification }) => {
             className="h-full w-full object-contain"
           />
         ) : (
-          <div className="absolute inset-0 grid place-items-center font-source-code-pro text-[10px] uppercase tracking-wider text-white/30">
-            No Image
+          <div className="absolute inset-0 grid place-items-center font-source-code-pro text-xs text-white/60">
+            No image
           </div>
         )}
       </div>
@@ -32,10 +32,10 @@ const CertificationCard = ({ certification }) => {
         <h3 className="text-base font-bold leading-tight text-white sm:text-lg">
           {title}
         </h3>
-        <p className="mt-1 font-source-code-pro text-sm text-white/60">
+        <p className="mt-1 font-source-code-pro text-sm text-white/80">
           {issuer}
         </p>
-        <p className="mt-0.5 font-source-code-pro text-xs text-white/40">
+        <p className="mt-0.5 font-source-code-pro text-xs text-white/70">
           {month} {year}
         </p>
 
@@ -44,7 +44,7 @@ const CertificationCard = ({ certification }) => {
             href={credentialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1 self-start font-source-code-pro text-xs font-semibold text-[#5ce1e6] transition-colors duration-200 hover:text-white"
+            className="px-link self-start"
           >
             View credential <span aria-hidden="true">↗</span>
           </a>
