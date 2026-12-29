@@ -1,8 +1,8 @@
 /**
- * What: site navbar — logo, desktop nav links, and (below 768px) a
+ * What: site navbar: name, desktop nav links, and (below 768px) a
  * full-screen "pause menu" overlay with nav links, social icons, and a
  * resume link (the mobile equivalents of the desktop Footer's content).
- * Data from: src/data/siteConfig.js (navLinks, brand, socialMedia,
+ * Data from: src/data/siteConfig.js (navLinks, siteName, socialMedia,
  * contactInfo).
  * Used by: src/App.jsx.
  */
@@ -12,7 +12,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import { close, menu } from '../assets';
-import { navLinks, brand, socialMedia, contactInfo } from '../data/siteConfig';
+import { navLinks, siteName, socialMedia, contactInfo } from '../data/siteConfig';
 
 const linkVariants = {
   hover: {
@@ -73,16 +73,10 @@ const Navbar = () => {
   }, [toggle]);
 
   return (
-    <nav className="w-full flex py-2 justify-between items-center navbar relative sm:px-20 px-2">
-      {/* Wrap the logo with motion.div */}
-      <motion.div
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-      >
-        <Link to="/">
-          <img src={brand.logo} alt={brand.alt} className="w-[70px]" />
-        </Link>
-      </motion.div>
+    <nav className="w-full flex py-2 justify-between items-center navbar relative lg:px-20 px-4">
+      <Link to="/" className="flex min-h-[44px] items-center text-2xl text-white pixel-shadow sm:text-3xl font-pixel">
+        {siteName}
+      </Link>
 
       <ul className="list-none sm:flex text-xs hidden justify-end items-center flex-1">
         {navLinks.map((nav, index) => (
@@ -92,7 +86,7 @@ const Navbar = () => {
             whileHover="hover"
             whileTap="tap"
             className={`font-source-code-pro font-normal cursor-pointer text-base sm:text-lg text-white ${
-              index === navLinks.length - 1 ? 'mr-0' : 'mr-10'
+              index === navLinks.length - 1 ? 'mr-0' : 'mr-5 lg:mr-10'
             }`}
             onClick={() => handleNavigation(nav.id)}
           >
@@ -113,7 +107,7 @@ const Navbar = () => {
       <div className="sm:hidden flex flex-1 justify-end items-center">
         <button
           type="button"
-          className="relative z-10 p-1"
+          className="relative z-10 grid h-11 w-11 place-items-center"
           aria-label={toggle ? 'Close menu' : 'Open menu'}
           aria-expanded={toggle}
           onClick={() => setToggle((v) => !v)}

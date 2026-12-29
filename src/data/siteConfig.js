@@ -1,14 +1,12 @@
 /**
- * What: site-wide configuration — brand/navbar identity, contact info, nav
- * links, social links, per-route background/appearance profiles, and
+ * What: site-wide configuration — navbar name, contact info, nav
+ * links, social links, per-route background profiles, and
  * per-route SEO metadata (title + description).
- * Data from: hardcoded below; images from src/assets, icons from react-icons.
- * Used by: src/components/Navbar.jsx (brand, navLinks, socialMedia),
+ * Data from: hardcoded below; background images from src/assets, icons from react-icons.
+ * Used by: src/components/Navbar.jsx (siteName, navLinks, socialMedia),
  * src/components/Footer.jsx (socialMedia, contactInfo), src/App.jsx
  * (pageConfig, pageMeta, location), and src/data/contact.js (contactInfo).
  */
-import Kedar_Logo from "/Kedar_Logo.png";
-
 // Page background images, one per route (see pageConfig below).
 import mountainsBG from "../assets/mountainsBG.gif";
 import mario_coder from "../assets/mario_coder.gif"
@@ -21,11 +19,8 @@ import snow_city from "../assets/snow_city.gif"
 import { FaLinkedin, FaInstagram, FaTwitter } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 
-// Brand / identity shown in the navbar.
-export const brand = {
-  logo: Kedar_Logo,
-  alt: "Kedar logo",
-};
+// Name shown in the navbar.
+export const siteName = "Kedar Ghadyalji";
 
 // Contact details used by the footer and contact page.
 export const contactInfo = {
@@ -80,32 +75,28 @@ export const socialMedia = [
 // pageConfig[location.pathname], falling back to DEFAULT_PAGE.
 export const DEFAULT_PAGE = {
   background: mountainsBG,
-  showOverlay: false,
   isHome: false,
 };
 
 export const pageConfig = {
-  "/": { background: coder, showOverlay: false, isHome: true },
-  "/home": { background: mario_coder, showOverlay: false, isHome: true },
+  "/": { background: coder, isHome: true },
+  "/home": { background: mario_coder, isHome: true },
   "/about": {
     background: nature,
-    showOverlay: true,
-    darken: 0.45,
+    darken: 0.6,
     isHome: false,
   },
   "/experience": {
     background: snow_city,
-    showOverlay: true,
-    darken: 0.3,
+    darken: 0.5,
     isHome: false,
   },
   "/projects": {
     background: mountainsBG,
-    showOverlay: true,
-    darken: 0.3,
+    darken: 0.5,
     isHome: false,
   },
-  "/contact": { background: skybg, showOverlay: true, isHome: false },
+  "/contact": { background: skybg, darken: 0.4, isHome: false },
 };
 
 // Per-route <title> and meta description, applied client-side on navigation
@@ -116,7 +107,7 @@ const SITE_TITLE = "Kedar Ghadyalji";
 export const DEFAULT_META = {
   title: `${SITE_TITLE} — AI Engineer & Full-Stack Developer`,
   description:
-    "Portfolio of Kedar Ghadyalji, a software engineer building high-performance systems where architectural integrity meets seamless user experience.",
+    "Kedar Ghadyalji builds full-stack web apps, developer tools and ML features. B.Tech AI & Data Science student in Mumbai.",
 };
 
 export const NOT_FOUND_META = {
@@ -130,21 +121,21 @@ export const pageMeta = {
   "/about": {
     title: `About — ${SITE_TITLE}`,
     description:
-      "I design and deploy stable full-stack web applications and interactive client interfaces, specializing in MERN stack workflows and clean app architecture.",
+      "About Kedar Ghadyalji: what he builds, how he tests it, and what he is studying.",
   },
   "/experience": {
     title: `Experience — ${SITE_TITLE}`,
     description:
-      "Career timeline and featured projects: software engineering internships spanning full-stack development, GenAI tooling, and applied systems work.",
+      "Internships at Cyber Secured India and Claidroid Technologies, plus certifications.",
   },
   "/projects": {
     title: `Projects — ${SITE_TITLE}`,
     description:
-      "A collection of full-stack apps, developer tools, and experiments built by Kedar Ghadyalji, spanning React, Python, and AI-powered tooling.",
+      "A mental wellness screening platform, the ZeroBucket image storage library, a code runner, Git in Python and more.",
   },
   "/contact": {
     title: `Contact — ${SITE_TITLE}`,
     description:
-      "Get in touch with Kedar Ghadyalji to discuss new opportunities, open-source projects, or web engineering work.",
+      "Send Kedar Ghadyalji a message about a job, an internship or an open-source project.",
   },
 };
