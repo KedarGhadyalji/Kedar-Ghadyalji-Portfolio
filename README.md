@@ -1,6 +1,6 @@
 # Kedar's Website
 
-Link: kedar-ghadyalji-portfolio.vercel.app
+Live site: [kedar-ghadyalji-portfolio.vercel.app](https://kedar-ghadyalji-portfolio.vercel.app/)
 
 Welcome to my website! This project showcases my portfolio, projects, and more.
 
@@ -51,3 +51,8 @@ in the same file to show it in the navbar.
 
 Vercel builds and deploys on every push to `main`. Set `DISCORD_WEBHOOK_URL` in the
 Vercel project settings.
+
+## License
+
+Copyright (c) 2026 Kedar Ghadyalji. All rights reserved. You are welcome to read the
+code, but not to copy or reuse it without permission. See [LICENSE](LICENSE).
