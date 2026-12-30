@@ -38,7 +38,8 @@ src/
 ### Adding a project
 
 Add **one object** to the `projects` array in [src/data/projects.js](src/data/projects.js)
-and set its `tier`: `featured` (large card, also on the home page), `more` or `short`.
+and add `featured: true` to show it on the home page too. For a screenshot, put an image
+named after the project's `image` key into `src/assets/Projects/`.
 
 ### Adding a page
 

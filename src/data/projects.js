@@ -1,6 +1,6 @@
 /**
- * What: canonical list of every project, plus three filtered views derived
- * from it (featuredProjects, moreProjects, shortProjects).
+ * What: canonical list of every project, plus the featured ones shown on
+ * the home page.
  * Data from: hardcoded project entries below; images from ./projectImages.
  * Used by: src/pages/Projects.jsx and, through src/data/homeShowcase.js, the
  * home page. This is the only place project data lives.
@@ -14,93 +14,79 @@ export const projectsPageHeader = {
   intro: "Apps, libraries and tools I have built, mostly open source.",
 };
 
-// `tier` decides how much room a project gets: "featured" (full card, also on
-// the home page), "more" (smaller card) or "short" (one line).
+// Every project gets the same card on the Projects page. `title` is the GitHub
+// repository name. `featured` ones also appear on the home page. A screenshot
+// is picked up from src/assets/Projects by name; until then `icon` is shown.
 export const projects = [
   {
     id: "wellness",
-    tier: "featured",
+    title: "Mental Wellness Screening Platform",
+    featured: true,
+    image: projectImages.wellness,
     icon: HeartPulse,
-    title: "Mental Wellness Screening and Support Platform",
-    kind: "Final-year project",
-    summary:
-      "GAD-7 and PHQ-8 screening, stress assessment and a chat assistant.",
-    desc: "A FastAPI and React app with GAD-7/PHQ-8 screening, XGBoost stress assessment with SHAP explanations, a hybrid rule-based and ML chat assistant, voice and facial-emotion analysis and care plans. Includes crisis detection, scheduled guided sessions, clinician and admin panels, rotating refresh tokens and 900+ backend tests.",
-    tags: ["FastAPI", "React", "XGBoost", "SHAP"],
+    desc: "FastAPI and React app with GAD-7/PHQ-8 screening, XGBoost stress assessment explained with SHAP, and a chat assistant. 900+ backend tests.",
+    tags: ["FastAPI", "React", "XGBoost"],
   },
   {
     id: "zerobucket",
-    tier: "featured",
-    icon: Database,
     title: "ZeroBucket",
-    kind: "Library for Python, npm and Django",
-    summary: "Store images in PostgreSQL, with no separate object storage.",
-    desc: "Published packages that save and load images inside your PostgreSQL database. They check file content rather than trusting the extension, guard against decompression bombs, and offer sync, async and batch operations. 1.0 is at release candidate.",
-    tags: ["Python", "PostgreSQL", "npm", "Django"],
+    featured: true,
+    image: projectImages.zerobucket,
+    icon: Database,
+    desc: "Python, npm and Django packages that store images in PostgreSQL, with content checks and protection against decompression bombs.",
+    tags: ["Python", "PostgreSQL", "Django"],
     href: "https://github.com/KedarGhadyalji/ZeroBucket",
   },
   {
     id: "pj",
-    tier: "featured",
+    title: "Multi-Language-Code-Runner",
+    featured: true,
     image: projectImages.pj,
-    title: "Multi-Language Code Runner",
-    kind: "Web app",
-    summary: "Write and run code in 10 languages in the browser.",
-    desc: "A Next.js, Convex and Clerk app with a Monaco editor, run history, downloads and usage statistics. Code runs on a third-party execution service. It has rate limits, account-deletion cleanup, 120+ tests and GitHub Actions CI with secret scanning and CodeQL.",
-    tags: ["Next.js", "Convex", "Clerk", "Monaco"],
+    desc: "Run code in 10 languages from the browser, with a Monaco editor, run history and rate limits. 120+ tests.",
+    tags: ["Next.js", "Convex", "Clerk"],
     href: "https://github.com/KedarGhadyalji/Multi-Language-Code-Runner",
   },
   {
     id: "spawn",
-    tier: "featured",
+    title: "Spawn_Git_Clone",
+    featured: true,
     image: projectImages.spawn,
-    title: "Git Implementation in Python",
-    kind: "Command-line tool",
-    summary: "Core Git commands rebuilt from scratch.",
-    desc: "A CLI for init, add, commit, log, status, branch and checkout using SHA-1 hashing and zlib compression, with safe checkout, path-escape protection and atomic writes. 412 tests, including comparisons against real Git.",
+    desc: "Core Git commands rebuilt in Python with SHA-1 hashing and zlib compression. 412 tests, including comparisons with real Git.",
     tags: ["Python", "Git"],
     href: "https://github.com/KedarGhadyalji/Spawn_Git_Clone",
   },
   {
     id: "ccv",
-    tier: "more",
+    title: "craftedcv",
     image: projectImages.ccv,
-    title: "CraftedCV, a resume builder",
-    kind: "Web app",
-    summary: "Resume builder with writing feedback and PDF export.",
-    desc: "A MERN resume builder with a Python service that flags weak verbs, passive voice and keyword gaps. Optional AI suggestions have a non-AI fallback. 280+ tests.",
-    tags: ["React", "Express", "MongoDB", "spaCy"],
+    desc: "MERN resume builder with PDF export and a Python service that flags weak verbs, passive voice and keyword gaps.",
+    tags: ["React", "Express", "MongoDB"],
     href: "https://github.com/KedarGhadyalji/craftedcv",
   },
   {
     id: "twaf",
-    tier: "more",
+    title: "tailwind-warning-auto-fix",
     image: projectImages.twaf,
-    title: "Tailwind Warning Auto-Fix",
-    kind: "VS Code extension",
-    summary: "Fixes Tailwind CSS warnings in one click.",
-    desc: "A published extension that fixes warnings, walks you through class conflicts and can auto-fix on save. Each batch is a single undo step.",
+    desc: "Published VS Code extension that fixes Tailwind CSS warnings in one click and guides you through class conflicts.",
     tags: ["TypeScript", "VS Code"],
     href: "https://github.com/KedarGhadyalji/tailwind-warning-auto-fix",
   },
   {
     id: "acv",
-    tier: "short",
     title: "AnalyzedCV",
-    summary:
-      "Checks a resume against a job description, using Puter for sign-in, storage and AI.",
+    image: projectImages.acv,
+    desc: "Checks a resume against a job description, using Puter for sign-in, storage and AI.",
+    tags: ["React Router", "TypeScript", "Puter"],
     href: "https://github.com/KedarGhadyalji/AnalyzedCV",
   },
   {
     id: "gaipa",
-    tier: "short",
-    title: "Genie",
-    summary:
-      "Mobile app (Expo, React Native) for chatting with preset or custom AI agents.",
+    title: "genie-ai-pocket-agent",
+    image: projectImages.gaipa,
+    desc: "Mobile app for chatting with preset or custom AI agents.",
+    tags: ["Expo", "React Native", "Firebase"],
     href: "https://github.com/KedarGhadyalji/genie-ai-pocket-agent",
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.tier === "featured");
-export const moreProjects = projects.filter((p) => p.tier === "more");
-export const shortProjects = projects.filter((p) => p.tier === "short");
+export const featuredProjects = projects.filter((p) => p.featured);

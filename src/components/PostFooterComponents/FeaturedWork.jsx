@@ -29,8 +29,8 @@ const FeaturedWork = () => (
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="text-xl leading-tight text-white">{p.title}</h3>
-              <p className="mt-1 text-sm text-white/80">{p.summary}</p>
+              <h3 className="break-words text-xl leading-tight text-white">{p.title}</h3>
+              <p className="mt-1 text-sm text-white/80">{p.desc}</p>
               {p.href && (
                 <a
                   href={p.href}
