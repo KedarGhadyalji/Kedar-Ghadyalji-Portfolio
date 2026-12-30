@@ -1,14 +1,13 @@
 /**
  * What: a single certification card — image (or fallback tile), title,
- * issuing organization, and month/year, with an optional "View credential"
- * link.
+ * issuing organization, and month/year.
  * Data from: a single certification object (see src/data/certifications.js),
  * passed in via the `certification` prop — this component holds no data of
  * its own.
  * Used by: src/pages/Experience.jsx, once per entry in `certifications.items`.
  */
 const CertificationCard = ({ certification }) => {
-  const { image, title, issuer, month, year, credentialUrl } = certification;
+  const { image, title, issuer, month, year } = certification;
 
   return (
     <div className="px-panel flex flex-col overflow-hidden">
@@ -38,17 +37,6 @@ const CertificationCard = ({ certification }) => {
         <p className="mt-0.5 font-source-code-pro text-xs text-white/70">
           {month} {year}
         </p>
-
-        {credentialUrl && (
-          <a
-            href={credentialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-link self-start"
-          >
-            View credential <span aria-hidden="true">↗</span>
-          </a>
-        )}
       </div>
     </div>
   );
