@@ -8,7 +8,7 @@
  */
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, CheckCircle, ShieldAlert, AlertTriangle, Copy } from "lucide-react";
+import { Send, CheckCircle, ShieldAlert, AlertTriangle, Copy, Download } from "lucide-react";
 import { contactPage } from "../data/contact";
 import { pageFade } from "../utils/motion";
 import { contactInfo } from "../data/siteConfig";
@@ -349,8 +349,9 @@ const Contact = () => {
               href={card.resumeCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-link self-start"
+              className="px-btn-outline mt-6"
             >
+              <Download aria-hidden="true" className="h-5 w-5" />
               {card.resumeCta.label}
             </a>
           )}
