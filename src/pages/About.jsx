@@ -60,37 +60,6 @@ const About = () => (
       </div>
     </section>
 
-    <section className="px-panel p-6 sm:p-9">
-      <h2 className="mb-4 text-2xl text-white">{glance.workedWithHeading}</h2>
-      <ul className="grid gap-3 ss:grid-cols-3">
-        {glance.logos.map((l) => {
-          const BrandIcon = l.logo;
-          return (
-            <li
-              key={l.alt}
-              className="flex items-center gap-3 border-2 border-[#3b4176] bg-[#0b0f1f] p-3"
-            >
-              <span className="grid h-10 w-10 flex-none place-items-center">
-                {BrandIcon ? (
-                  <BrandIcon
-                    aria-hidden="true"
-                    className="h-8 w-8"
-                    style={{ color: l.color }}
-                  />
-                ) : (
-                  <img src={l.src} alt="" className="h-full w-full object-contain" />
-                )}
-              </span>
-              <span className="text-sm text-white/85">{l.alt}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <Link to={glance.cta.to} className="px-link mt-2">
-        {glance.cta.label}
-      </Link>
-    </section>
-
     <section className="px-panel flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center">
       <div>
         <h2 className="text-3xl text-white">{cta.title}</h2>
