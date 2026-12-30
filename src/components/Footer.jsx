@@ -6,6 +6,7 @@
  * from ../assets.
  * Used by: src/App.jsx.
  */
+import { FaFileAlt } from "react-icons/fa";
 import styles from "../style";
 import { socialMedia, contactInfo } from "../data/siteConfig";
 import { motion } from 'framer-motion';
@@ -29,7 +30,7 @@ const Footer = () => {
         {/* Resume, GitHub and LinkedIn. Hidden below 768px, where they live in
             the mobile pause menu instead. */}
         <div className="hidden sm:flex gap-3 z-10">
-          {[{ label: "Resume", link: contactInfo.resumeUrl }, ...socialMedia].map(
+          {[{ label: "Resume", link: contactInfo.resumeUrl, icon: FaFileAlt }, ...socialMedia].map(
             ({ label, link, icon: Icon }) => (
               <motion.a
                 key={label}
