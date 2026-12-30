@@ -31,8 +31,9 @@ const TechStack = () => {
                     active ? "border-[#5ce1e6]" : "border-[#2a2f55] hover:border-[#8f98b8]"
                   }`}
                 >
-                  {/* Light tile so dark logos (GitHub, Vercel) stay visible. */}
-                  <span className="grid h-10 w-10 place-items-center bg-[#e8ecf6] p-1.5">
+                  {/* White tile so dark logos (GitHub, Vercel) stay visible. The radius
+                      is arbitrary because the theme's rounded-* classes are square. */}
+                  <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-white p-2">
                     <img
                       src={item.logo}
                       alt=""
