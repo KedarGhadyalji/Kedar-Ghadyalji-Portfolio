@@ -18,9 +18,8 @@ const TechStack = () => {
       <p className="mb-4 text-base text-white/80">{techStack.subtitle}</p>
 
       <div className="px-panel p-4">
-        <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-9">
+        <ul className="grid grid-cols-3 gap-2 xs:grid-cols-4 ss:grid-cols-6 md:grid-cols-8">
           {techStack.items.map((item) => {
-            const Icon = item.logo;
             const active = item.name === selected.name;
             return (
               <li key={item.name}>
@@ -32,11 +31,14 @@ const TechStack = () => {
                     active ? "border-[#5ce1e6]" : "border-[#2a2f55] hover:border-[#8f98b8]"
                   }`}
                 >
-                  <Icon
-                    aria-hidden="true"
-                    className="h-7 w-7"
-                    style={{ color: item.color }}
-                  />
+                  {/* Light tile so dark logos (GitHub, Vercel) stay visible. */}
+                  <span className="grid h-10 w-10 place-items-center bg-[#e8ecf6] p-1.5">
+                    <img
+                      src={item.logo}
+                      alt=""
+                      className={`h-full w-full ${item.darken ? "brightness-[0.65] saturate-150" : ""}`}
+                    />
+                  </span>
                   <span className="leading-tight">{item.name}</span>
                 </button>
               </li>

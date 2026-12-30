@@ -2,30 +2,36 @@
  * What: all home-page content — hero copy, post-footer intro, "What I Do"
  * cards, tech-stack inventory, section-divider banners, contact band, and the
  * closing links.
- * Data from: hardcoded copy below; icons from react-icons/lucide-react.
+ * Data from: hardcoded copy below; icons from lucide-react, technology
+ * logos from the devicon package.
  * Used by: src/pages/Home.jsx and the components under
  * src/components/PostFooterComponents/ (CentreBlock, AboutCapabilities,
  * TechStack, SectionDivider, KeepExploring) — each imports the one export it
  * needs from this file.
  */
-import {
-  SiCplusplus,
-  SiPython,
-  SiDatabricks,
-  SiReact,
-  SiJavascript,
-  SiTypescript,
-  SiTailwindcss,
-  SiMongodb,
-  SiGit,
-  SiGithub,
-  SiPostman,
-  SiVercel,
-  SiHtml5,
-} from "react-icons/si";
-import { FaCode, FaJava, FaCss3Alt } from "react-icons/fa";
-import { TbBrandCSharp } from "react-icons/tb";
-import { Server, Zap, BrainCircuit, ShieldAlert } from "lucide-react";
+import { Server, BrainCircuit, Code2, ShieldCheck } from "lucide-react";
+import cLogo from "devicon/icons/c/c-original.svg";
+import cplusplusLogo from "devicon/icons/cplusplus/cplusplus-original.svg";
+import csharpLogo from "devicon/icons/csharp/csharp-original.svg";
+import javaLogo from "devicon/icons/java/java-original.svg";
+import pythonLogo from "devicon/icons/python/python-original.svg";
+import javascriptLogo from "devicon/icons/javascript/javascript-original.svg";
+import typescriptLogo from "devicon/icons/typescript/typescript-original.svg";
+import html5Logo from "devicon/icons/html5/html5-original.svg";
+import css3Logo from "devicon/icons/css3/css3-original.svg";
+import reactLogo from "devicon/icons/react/react-original.svg";
+import nextjsLogo from "devicon/icons/nextjs/nextjs-original.svg";
+import nodejsLogo from "devicon/icons/nodejs/nodejs-original.svg";
+import expressLogo from "devicon/icons/express/express-original.svg";
+import fastapiLogo from "devicon/icons/fastapi/fastapi-original.svg";
+import tailwindcssLogo from "devicon/icons/tailwindcss/tailwindcss-original.svg";
+import mongodbLogo from "devicon/icons/mongodb/mongodb-original.svg";
+import mysqlLogo from "devicon/icons/mysql/mysql-original.svg";
+import postgresqlLogo from "devicon/icons/postgresql/postgresql-original.svg";
+import gitLogo from "devicon/icons/git/git-original.svg";
+import githubLogo from "devicon/icons/github/github-original.svg";
+import postmanLogo from "devicon/icons/postman/postman-original.svg";
+import vercelLogo from "devicon/icons/vercel/vercel-original.svg";
 
 // Hero (CentreBlock). `titles` rotate in the typing animation; `name.nick` is
 // the highlighted nickname shown in quotes. The component renders `prefix + title`,
@@ -38,6 +44,7 @@ export const hero = {
   location: "B.Tech AI & Data Science student in Mumbai",
   titles: [
     " an AI Engineer",
+    " a Data Scientist",
     " a Full-Stack Developer",
     // " a Game Developer",
     // " a Game Designer",
@@ -66,171 +73,162 @@ export const aboutIntro = {
   ctaTo: "/about",
 };
 
-// "What I Do" list on the home page. Each line names something actually built.
+// "What I Do" list on the home page.
 export const whatIDo = {
   heading: "What I do",
   cards: [
     {
-      title: "Full-stack apps",
+      title: "Full-stack development",
       description:
-        "A MERN resume builder, a Next.js code runner and a FastAPI + React screening platform.",
+        "Building web applications end to end: responsive interfaces, REST APIs, authentication and database design.",
       logo: Server,
     },
     {
-      title: "ML features",
+      title: "Data science and machine learning",
       description:
-        "XGBoost stress assessment with SHAP explanations, a hybrid chat assistant and LLM features with a non-LLM fallback.",
+        "Cleaning and exploring data, training and explaining models, and adding AI features to products.",
       logo: BrainCircuit,
     },
     {
-      title: "Developer tools",
+      title: "Software engineering",
       description:
-        "A VS Code extension, a Git implementation in Python and the ZeroBucket image storage packages.",
-      logo: Zap,
+        "Writing reusable tools and libraries, grounded in data structures, algorithms and object-oriented design.",
+      logo: Code2,
     },
     {
       title: "Testing and security",
       description:
-        "900+ backend tests on one project, rotating refresh tokens, rate limits and content-based upload checks.",
-      logo: ShieldAlert,
+        "Automated tests, input validation, rate limiting and CI pipelines that keep software reliable.",
+      logo: ShieldCheck,
     },
   ],
 };
 
-// Tech stack, grouped by discipline (mirrors the "What I Do" areas).
-// To add a tool: import its logo at the top of this file, then drop a
-// { name, logo, where } object into the right group's `items` array.
-// `where` is the text shown in the hover tooltip (where the skill was used).
-
+// Tech stack shown as the inventory. To add a tool: import its logo from
+// devicon at the top of this file, then add a { name, logo, where } object.
+// `where` is the text shown when the item is selected; `darken` deepens a pale
+// logo so it shows up on its light tile.
 export const techStack = {
   heading: "Inventory",
   subtitle: "Pick an item to see where I used it.",
   items: [
     {
       name: "C",
-      logo: FaCode,
-      color: "#A8B9CC",
-      where:
-        "Coursework and a C bootcamp.",
+      logo: cLogo,
+      darken: true,
+      where: "Coursework and a C bootcamp.",
     },
     {
       name: "C++",
-      logo: SiCplusplus,
-      color: "#00599C",
-      where:
-        "Data structures and algorithms practice.",
+      logo: cplusplusLogo,
+      where: "Data structures and algorithms practice.",
     },
     {
       name: "C#",
-      logo: TbBrandCSharp,
-      color: "#239120",
-      where:
-        "A C# masterclass, and one of the languages in my code runner.",
+      logo: csharpLogo,
+      where: "A C# masterclass, and one of the languages in my code runner.",
     },
     {
       name: "Java",
-      logo: FaJava,
-      color: "#007396",
-      where:
-        "Java coursework, and one of the languages in my code runner.",
+      logo: javaLogo,
+      where: "Java coursework, and one of the languages in my code runner.",
     },
     {
       name: "Python",
-      logo: SiPython,
-      color: "#3776AB",
-      where:
-        "Git implementation, ZeroBucket, the resume analyser and the screening platform.",
-    },
-    {
-      name: "SQL",
-      logo: SiDatabricks,
-      color: "#4479A1",
-      where:
-        "ZeroBucket stores images in PostgreSQL.",
-    },
-    {
-      name: "React Native",
-      logo: SiReact,
-      color: "#61DAFB",
-      where:
-        "Genie, a mobile AI agent app.",
-    },
-    {
-      name: "React",
-      logo: SiReact,
-      color: "#61DAFB",
-      where:
-        "The resume builder, the screening platform and this portfolio.",
+      logo: pythonLogo,
+      where: "My Git implementation, ZeroBucket, the resume analyser and the screening platform.",
     },
     {
       name: "JavaScript",
-      logo: SiJavascript,
-      color: "#F7DF1E",
-      where:
-        "The MERN resume builder and this portfolio.",
+      logo: javascriptLogo,
+      where: "The MERN resume builder and this portfolio.",
     },
     {
       name: "TypeScript",
-      logo: SiTypescript,
-      color: "#3178C6",
-      where:
-        "The Tailwind auto-fix extension and AnalyzedCV.",
+      logo: typescriptLogo,
+      where: "The Tailwind auto-fix extension and AnalyzedCV.",
     },
     {
       name: "HTML",
-      logo: SiHtml5,
-      color: "#E34F26",
-      where:
-        "Every web project here.",
+      logo: html5Logo,
+      where: "Every web project here.",
     },
     {
       name: "CSS",
-      logo: FaCss3Alt,
-      color: "#1572B6",
-      where:
-        "Every web project here.",
+      logo: css3Logo,
+      where: "Every web project here.",
+    },
+    {
+      name: "React",
+      logo: reactLogo,
+      darken: true,
+      where: "The resume builder, the screening platform and this portfolio.",
+    },
+    {
+      name: "React Native",
+      logo: reactLogo,
+      darken: true,
+      where: "Genie, a mobile AI agent app.",
+    },
+    {
+      name: "Next.js",
+      logo: nextjsLogo,
+      where: "The multi-language code runner.",
+    },
+    {
+      name: "Node.js",
+      logo: nodejsLogo,
+      where: "Backends for MERN applications.",
+    },
+    {
+      name: "Express",
+      logo: expressLogo,
+      where: "The resume builder API.",
+    },
+    {
+      name: "FastAPI",
+      logo: fastapiLogo,
+      where: "The mental wellness screening platform.",
     },
     {
       name: "Tailwind CSS",
-      logo: SiTailwindcss,
-      color: "#06B6D4",
-      where:
-        "This portfolio, and a VS Code extension that fixes its warnings.",
+      logo: tailwindcssLogo,
+      where: "This portfolio, and a VS Code extension that fixes its warnings.",
     },
     {
       name: "MongoDB",
-      logo: SiMongodb,
-      color: "#47A248",
-      where:
-        "The resume builder.",
+      logo: mongodbLogo,
+      where: "The resume builder.",
+    },
+    {
+      name: "MySQL",
+      logo: mysqlLogo,
+      where: "A MySQL bootcamp covering SQL from basics to advanced queries.",
+    },
+    {
+      name: "PostgreSQL",
+      logo: postgresqlLogo,
+      where: "ZeroBucket stores images in it.",
     },
     {
       name: "Git",
-      logo: SiGit,
-      color: "#F05032",
-      where:
-        "I rebuilt its core commands in Python.",
+      logo: gitLogo,
+      where: "Daily version control. I also rebuilt its core commands in Python.",
     },
     {
       name: "GitHub",
-      logo: SiGithub,
-      color: "#181717",
-      where:
-        "My projects, with GitHub Actions CI on the code runner.",
+      logo: githubLogo,
+      where: "My projects, with GitHub Actions CI on the code runner.",
     },
     {
       name: "Postman",
-      logo: SiPostman,
-      color: "#FF6C37",
-      where:
-        "Testing REST APIs.",
+      logo: postmanLogo,
+      where: "Testing REST APIs.",
     },
     {
       name: "Vercel",
-      logo: SiVercel,
-      color: "#000000",
-      where:
-        "Hosting this portfolio.",
+      logo: vercelLogo,
+      where: "Hosting this portfolio.",
     },
   ],
 };
