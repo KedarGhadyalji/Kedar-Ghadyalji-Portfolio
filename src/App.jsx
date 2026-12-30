@@ -469,12 +469,14 @@ const AppContent = () => {
               {isHomePage && (
                 <button
                   onClick={scrollToPostFooter}
-                  className="px-link"
+                  className="flex min-h-[44px] items-center px-3 sm:px-0"
                 >
-                  Scroll down
+                  <p className="text-white text-base font-semibold pr-2 pixel-shadow">
+                    Scroll down
+                  </p>
                   <svg
                     aria-hidden="true"
-                    className="w-5 h-5"
+                    className="w-5 h-5 text-white"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="none"
@@ -566,10 +568,13 @@ const AppContent = () => {
                       "flex flex-col items-center z-10 w-full",
                     ].join(" ")}
                   >
-                    <button onClick={scrollToTop} className="px-link">
+                    <button
+                      onClick={scrollToTop}
+                      className="flex min-h-[44px] items-center"
+                    >
                       <svg
                         aria-hidden="true"
-                        className="w-5 h-5"
+                        className="w-5 h-5 text-white"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
@@ -579,7 +584,9 @@ const AppContent = () => {
                       >
                         <path d="M19 15l-7-7-7 7"></path>
                       </svg>
-                      Back to top
+                      <span className="text-white text-base font-semibold ml-2 pixel-shadow">
+                        Back to top
+                      </span>
                     </button>
                   </div>
                 </div>
