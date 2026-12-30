@@ -37,58 +37,58 @@ const About = () => (
       </div>
     </section>
 
-    <section className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
-      <div className="px-panel p-6">
-        <h2 className="mb-3 text-3xl text-white">{story.heading}</h2>
-        <div className="space-y-4 text-base leading-relaxed text-white/85">
-          {story.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      </div>
+    <section>
+      <h2 className="mb-4 text-3xl text-white pixel-shadow">{glance.heading}</h2>
+      <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {glance.stats.map((s) => (
+          <div key={s.label} className="px-panel flex flex-col-reverse justify-end p-5 text-center">
+            <dt className="mt-2 text-sm text-white/80">{s.label}</dt>
+            <dd className="font-pixel text-5xl leading-none text-[#5ce1e6]">
+              {s.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
 
-      <div className="px-panel p-6">
-        <h2 className="mb-4 text-2xl text-white">{glance.heading}</h2>
-        <dl className="space-y-2">
-          {glance.stats.map((s) => (
-            <div key={s.label} className="flex items-baseline gap-3">
-              <dt className="order-2 text-sm text-white/75">{s.label}</dt>
-              <dd className="font-pixel w-20 flex-none text-4xl leading-none text-[#5ce1e6]">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mb-3 mt-5 text-sm text-white/75">
-          {glance.workedWithHeading}
-        </p>
-        <ul className="flex gap-3">
-          {glance.logos.map((l) => {
-            const BrandIcon = l.logo;
-            return (
-              <li
-                key={l.alt}
-                title={l.alt}
-                className="grid h-10 w-10 place-items-center border-2 border-[#3b4176] bg-[#0b0f1f] p-1.5"
-              >
+    <section className="px-panel p-6 sm:p-9">
+      <h2 className="mb-3 text-3xl text-white">{story.heading}</h2>
+      <div className="space-y-4 text-base leading-relaxed text-white/85">
+        {story.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+    </section>
+
+    <section className="px-panel p-6 sm:p-9">
+      <h2 className="mb-4 text-2xl text-white">{glance.workedWithHeading}</h2>
+      <ul className="grid gap-3 ss:grid-cols-3">
+        {glance.logos.map((l) => {
+          const BrandIcon = l.logo;
+          return (
+            <li
+              key={l.alt}
+              className="flex items-center gap-3 border-2 border-[#3b4176] bg-[#0b0f1f] p-3"
+            >
+              <span className="grid h-10 w-10 flex-none place-items-center">
                 {BrandIcon ? (
                   <BrandIcon
-                    role="img"
-                    aria-label={l.alt}
-                    className="h-full w-full"
+                    aria-hidden="true"
+                    className="h-8 w-8"
                     style={{ color: l.color }}
                   />
                 ) : (
-                  <img src={l.src} alt={l.alt} className="h-full w-full object-contain" />
+                  <img src={l.src} alt="" className="h-full w-full object-contain" />
                 )}
-              </li>
-            );
-          })}
-        </ul>
-        <Link to={glance.cta.to} className="px-link">
-          {glance.cta.label}
-        </Link>
-      </div>
+              </span>
+              <span className="text-sm text-white/85">{l.alt}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <Link to={glance.cta.to} className="px-link mt-2">
+        {glance.cta.label}
+      </Link>
     </section>
 
     <section className="px-panel flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center">
