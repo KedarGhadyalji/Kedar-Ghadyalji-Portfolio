@@ -239,11 +239,22 @@ const Contact = () => {
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div>
+              <div role="status" aria-live="polite">
+              {status.type && (
+                <div
+                  className={`mb-4 flex items-start gap-3 border-2 p-4 font-source-code-pro text-xs leading-relaxed sm:text-sm ${STATUS_STYLES[status.type]}`}
+                >
+                  {STATUS_ICONS[status.type]}
+                  <p>{status.message}</p>
+                </div>
+              )}
+              </div>
+
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex w-full items-center justify-center gap-2 bg-blue-gradient min-h-[44px] px-6 py-3 text-lg text-black disabled:cursor-not-allowed disabled:opacity-60"
+                className="bg-blue-gradient flex w-full min-h-[48px] items-center justify-center gap-2 px-6 text-lg text-black disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isLoading ? (
                   form.submitLabelLoading
@@ -253,17 +264,6 @@ const Contact = () => {
                   </>
                 )}
               </button>
-
-              <div role="status" aria-live="polite">
-              {status.type && (
-                <div
-                  className={`flex items-start gap-3 border-2 p-4 font-source-code-pro text-xs leading-relaxed sm:text-sm ${STATUS_STYLES[status.type]}`}
-                >
-                  {STATUS_ICONS[status.type]}
-                  <p>{status.message}</p>
-                </div>
-              )}
-              </div>
             </div>
           </form>
         </div>
@@ -298,27 +298,35 @@ const Contact = () => {
           <p className="mb-3 mt-6 text-left text-base text-white/80">
             {card.channelsHeading}
           </p>
-          <div className="flex flex-1 flex-col gap-2">
-            {card.channels.map((ch) =>
-              ch.type === "email" ? (
+          <div className="flex flex-1 flex-col gap-3">
+            {card.channels.map((ch) => {
+              const isEmail = ch.type === "email";
+              const content = (
+                <>
+                  <span className="grid h-10 w-10 flex-none place-items-center text-[#5ce1e6]">
+                    {ICONS[ch.type]}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs text-white/70">{ch.label}</span>
+                    <span className="block truncate text-sm text-white">{ch.value}</span>
+                  </span>
+                  {isEmail ? (
+                    <Copy aria-hidden="true" className="h-4 w-4 flex-none text-[#5ce1e6]" />
+                  ) : (
+                    <span aria-hidden="true" className="flex-none text-[#5ce1e6]">
+                      ↗
+                    </span>
+                  )}
+                </>
+              );
+              return isEmail ? (
                 <button
                   key={ch.label}
                   type="button"
                   onClick={() => copy(ch.value)}
-                  className="group flex items-center gap-3.5 border border-white/5 bg-white/[0.01] p-3 text-left transition-all duration-200 hover:border-[#5ce1e6]/40 hover:bg-[#5ce1e6]/5"
+                  className="px-row"
                 >
-                  <span className="grid h-10 w-10 flex-none place-items-center border border-white/10 bg-[#0b0f1f] text-[#5ce1e6] transition-colors group-hover:border-[#5ce1e6]/30">
-                    {ICONS.email}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <span className="block font-source-code-pro text-xs text-white/70 transition-colors group-hover:text-[#5ce1e6]/70">
-                      {ch.label}
-                    </span>
-                    <span className="block truncate font-source-code-pro text-xs text-white/80 transition-colors group-hover:text-white sm:text-sm">
-                      {ch.value}
-                    </span>
-                  </div>
-                  <Copy className="h-4 w-4 flex-none text-white/75 transition-colors group-hover:text-[#5ce1e6]" />
+                  {content}
                 </button>
               ) : (
                 <a
@@ -326,22 +334,12 @@ const Contact = () => {
                   href={ch.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-3.5 border border-white/5 bg-white/[0.01] p-3 text-left transition-all duration-200 hover:border-[#5ce1e6]/40 hover:bg-[#5ce1e6]/5"
+                  className="px-row"
                 >
-                  <span className="grid h-10 w-10 flex-none place-items-center border border-white/10 bg-[#0b0f1f] text-[#5ce1e6] transition-colors group-hover:border-[#5ce1e6]/30">
-                    {ICONS[ch.type]}
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block font-source-code-pro text-xs text-white/70 transition-colors group-hover:text-[#5ce1e6]/70">
-                      {ch.label}
-                    </span>
-                    <span className="block truncate font-source-code-pro text-xs text-white/80 transition-colors group-hover:text-white sm:text-sm">
-                      {ch.value}
-                    </span>
-                  </div>
+                  {content}
                 </a>
-              ),
-            )}
+              );
+            })}
           </div>
 
           {card.resumeCta?.href && (
@@ -349,7 +347,7 @@ const Contact = () => {
               href={card.resumeCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-btn-outline mt-6"
+              className="bg-blue-gradient flex w-full min-h-[48px] items-center justify-center gap-2 px-6 text-lg text-black mt-6"
             >
               <Download aria-hidden="true" className="h-5 w-5" />
               {card.resumeCta.label}
