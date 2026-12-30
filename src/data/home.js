@@ -10,7 +10,7 @@
  * needs from this file.
  */
 import { Server, BrainCircuit, Code2, ShieldCheck } from "lucide-react";
-import cLogo from "devicon/icons/c/c-original.svg";
+import cOfficialLogo from "../assets/c-logo.svg";
 import cplusplusLogo from "devicon/icons/cplusplus/cplusplus-original.svg";
 import csharpLogo from "devicon/icons/csharp/csharp-original.svg";
 import javaLogo from "devicon/icons/java/java-original.svg";
@@ -114,8 +114,7 @@ export const techStack = {
   items: [
     {
       name: "C",
-      logo: cLogo,
-      darken: true,
+      logo: cOfficialLogo,
       where: "Coursework and a C bootcamp.",
     },
     {
