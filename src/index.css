@@ -337,36 +337,46 @@ span[class*="rounded-full"][class*="border"] { border-radius: 0; }
 .bg-blue-gradient:hover { transform: translateY(2px); box-shadow: 0 3px 0 #17707e !important; }
 .bg-blue-gradient:active { transform: translateY(5px); box-shadow: 0 0 0 #17707e !important; }
 
-/* A plain text link with a comfortable tap area. */
-.px-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: #7de7eb;
-  font-size: 1rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.px-link:hover { color: #fff; }
-
-/* Second-rank button: outlined, with the same press-down feel. */
+/* Every link that leads somewhere is drawn as a button: .px-link sits inline
+   under text, .px-btn-outline is the same button on its own line. */
+.px-link,
 .px-btn-outline {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
+  min-height: 44px;
+  padding: 0 18px;
   color: #7de7eb;
-  font-family: 'KG Pixel', monospace;
-  font-size: 1.125rem;
+  font-family: 'KG Pixel', monospace !important;
+  font-size: 1.0625rem;
+  text-decoration: none;
   background: #0b0f1f;
   border: 3px solid #5ce1e6;
   box-shadow: 0 5px 0 #17707e;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition: transform 0.1s, box-shadow 0.1s, color 0.1s;
 }
-.px-btn-outline:hover { transform: translateY(2px); box-shadow: 0 3px 0 #17707e; }
+.px-link { margin-top: 14px; margin-bottom: 5px; }
+.px-link:hover,
+.px-btn-outline:hover { color: #fff; transform: translateY(2px); box-shadow: 0 3px 0 #17707e; }
+.px-link:active,
 .px-btn-outline:active { transform: translateY(5px); box-shadow: none; }
+
+/* A contact method: a full-width button with an icon, a label and a value. */
+.px-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  text-align: left;
+  background: #0b0f1f;
+  border: 3px solid #3b4176;
+  box-shadow: 0 4px 0 #04040e;
+  transition: transform 0.1s, box-shadow 0.1s, border-color 0.1s;
+}
+.px-row:hover { border-color: #5ce1e6; transform: translateY(2px); box-shadow: 0 2px 0 #04040e; }
+.px-row:active { transform: translateY(4px); box-shadow: none; }
 
 :focus-visible { outline: 3px solid #5ce1e6; outline-offset: 3px; }
 

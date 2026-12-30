@@ -35,7 +35,6 @@ import {
   DEFAULT_PAGE,
   pageMeta,
   NOT_FOUND_META,
-  location as siteLocation,
 } from "./data/siteConfig";
 
 // Route components are code-split so each page's JS loads only when visited.
@@ -470,13 +469,12 @@ const AppContent = () => {
               {isHomePage && (
                 <button
                   onClick={scrollToPostFooter}
-                  className="flex min-h-[44px] items-center px-3 sm:px-0"
+                  className="px-link"
                 >
-                  <p className="text-white text-base font-semibold pr-2 pixel-shadow">
-                    Scroll down
-                  </p>
+                  Scroll down
                   <svg
-                    className="w-5 h-5 text-white"
+                    aria-hidden="true"
+                    className="w-5 h-5"
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="none"
@@ -568,36 +566,21 @@ const AppContent = () => {
                       "flex flex-col items-center z-10 w-full",
                     ].join(" ")}
                   >
-                    <div className="w-full flex flex-col sm:flex-row justify-between items-center">
-                      <p className="text-white text-sm text-center sm:text-left mb-2 sm:mb-0"></p>
-
-                      <div className="flex justify-center mb-2 sm:mb-0">
-                        <button
-                          onClick={scrollToTop}
-                          className="flex min-h-[44px] items-center"
-                        >
-                          <svg
-                            className="w-5 h-5 text-white"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M19 15l-7-7-7 7"></path>
-                          </svg>
-                          <p className="text-white text-base font-semibold ml-2 pixel-shadow">
-                            Back to top
-                          </p>
-                        </button>
-                      </div>
-
-                      <p className="text-white text-sm text-center sm:text-right">
-                        {siteLocation}
-                      </p>
-                    </div>
+                    <button onClick={scrollToTop} className="px-link">
+                      <svg
+                        aria-hidden="true"
+                        className="w-5 h-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M19 15l-7-7-7 7"></path>
+                      </svg>
+                      Back to top
+                    </button>
                   </div>
                 </div>
               </div>

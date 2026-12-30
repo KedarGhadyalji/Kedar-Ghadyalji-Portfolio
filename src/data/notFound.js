@@ -5,9 +5,7 @@
  */
 export const notFound = {
   code: "404",
-  message: "Page not found",
-  before: "There is nothing at this address. Go to the ",
-  linkText: "home page",
+  message: "There is nothing at this address.",
+  linkText: "Go to home page",
   linkTo: "/",
-  after: ".",
 };

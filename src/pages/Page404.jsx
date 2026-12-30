@@ -29,16 +29,9 @@ const Page404 = () => {
               </p>
 
               {/* Navigation help description links */}
-              <p className="font-source-code-pro text-sm leading-relaxed text-white/70 border-t border-white/5 pt-6">
-                {notFound.before}
-                <Link
-                  to={notFound.linkTo || "/"}
-                  className="mx-1 text-[#5ce1e6] font-bold hover:underline transition-all underline-offset-4"
-                >
-                  {notFound.linkText || "homepage"}
-                </Link>
-                {notFound.after}
-              </p>
+              <Link to={notFound.linkTo} className="px-link">
+                {notFound.linkText}
+              </Link>
             </div>
           </section>
         </motion.div>
