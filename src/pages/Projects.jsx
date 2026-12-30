@@ -1,15 +1,20 @@
 /**
- * What: the Projects page: a grid of equal cards, then the link to GitHub.
+ * What: the Projects page: equal cards for public repositories, private
+ * projects below them, then the link to GitHub.
  * Data from: src/data/projects.js and src/data/siteConfig.js (GitHub link).
  * Used by: src/App.jsx, lazy-loaded on the /projects route.
  */
 import { motion } from "framer-motion";
 import ProjectCard from "../components/ProjectCard";
+import PrivateProjectCard from "../components/PrivateProjectCard";
 import { projectsPageHeader, projects } from "../data/projects";
 import { socialMedia } from "../data/siteConfig";
 import { pageFade } from "../utils/motion";
 
 const githubProfile = socialMedia.find((s) => s.label === "GitHub")?.link;
+
+const publicProjects = projects.filter((p) => !p.private);
+const privateProjects = projects.filter((p) => p.private);
 
 const Projects = () => (
   <motion.div
@@ -26,10 +31,21 @@ const Projects = () => (
     </header>
 
     <div className="grid gap-6 ss:grid-cols-2 md:grid-cols-3">
-      {projects.map((project) => (
+      {publicProjects.map((project) => (
         <ProjectCard key={project.id} project={project} />
       ))}
     </div>
+
+    {privateProjects.length > 0 && (
+      <section className="mt-12">
+        <h2 className="mb-5 text-3xl text-white pixel-shadow">Private projects</h2>
+        <div className="flex flex-col gap-6">
+          {privateProjects.map((project) => (
+            <PrivateProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+    )}
 
     <div className="mt-10 flex justify-center">
       <a

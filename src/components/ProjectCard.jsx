@@ -1,7 +1,7 @@
 /**
- * What: one project card: picture on top, then name, description, tags and the
- * repository link. All cards in a row are the same height. A project without a
- * screenshot yet shows its icon instead.
+ * What: the card for a project with a public repository: picture on top, then
+ * name, description, tags and the repository button. All cards in a row are the
+ * same height. A project without a screenshot yet shows its icon instead.
  * Data from: a single project object (see src/data/projects.js).
  * Used by: src/pages/Projects.jsx.
  */
@@ -30,21 +30,15 @@ const ProjectCard = ({ project }) => {
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-white/80">{project.desc}</p>
         <p className="mt-auto pt-4 text-sm text-white/70">{project.tags.join(", ")}</p>
-        {project.href ? (
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-link self-start"
-          >
-            Code on GitHub <span aria-hidden="true">↗</span>
-            <span className="sr-only"> for {project.title}</span>
-          </a>
-        ) : (
-          <p className="flex min-h-[44px] items-center text-sm text-white/70">
-            Final-year academic project
-          </p>
-        )}
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-link self-start"
+        >
+          Code on GitHub <span aria-hidden="true">↗</span>
+          <span className="sr-only"> for {project.title}</span>
+        </a>
       </div>
     </article>
   );

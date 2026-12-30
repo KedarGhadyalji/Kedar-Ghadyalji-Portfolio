@@ -14,13 +14,14 @@ export const projectsPageHeader = {
   intro: "Apps, libraries and tools I have built, mostly open source.",
 };
 
-// Every project gets the same card on the Projects page. `title` is the GitHub
-// repository name. `featured` ones also appear on the home page. A screenshot
+// `title` is the GitHub repository name. Public projects share one card. For a
+// private repository set `private: true` and leave out `href`. `featured` ones also appear on the home page. A screenshot
 // is picked up from src/assets/Projects by name; until then `icon` is shown.
 export const projects = [
   {
     id: "wellness",
     title: "Mental Wellness Screening Platform",
+    private: true,
     featured: true,
     image: projectImages.wellness,
     icon: HeartPulse,
