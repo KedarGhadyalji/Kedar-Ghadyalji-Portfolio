@@ -16,7 +16,7 @@ import nature from "../assets/nature.gif"
 import snow_city from "../assets/snow_city.gif"
 
 // Social link icons.
-import { FaLinkedin, FaInstagram, FaTwitter } from "react-icons/fa";
+import { FaLinkedin } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 
 // Name shown in the navbar.
@@ -41,9 +41,8 @@ export const navLinks = [
   { id: "contact", title: "Contact" },
 ];
 
-// Social links shown in the Footer (desktop) and the Navbar's mobile pause
-// menu. `icon` is a react-icons component (rendered directly, not used as an
-// <img src>); `label` provides the accessible name for these icon-only links.
+// Links shown next to Resume in the Footer (desktop) and in the Navbar's mobile
+// pause menu. `icon` is a react-icons component; `label` is the button text.
 export const socialMedia = [
   {
     id: "social-media-1",
@@ -56,18 +55,6 @@ export const socialMedia = [
     icon: FaLinkedin,
     label: "LinkedIn",
     link: "https://www.linkedin.com/in/kedar-ghadyalji-98b7a6341",
-  },
-  {
-    id: "social-media-3",
-    icon: FaInstagram,
-    label: "Instagram",
-    link: "https://www.instagram.com/_kedar_ghadyalji_?igsh=MTJ0cjU2NDdjdDkyNw",
-  },
-  {
-    id: "social-media-4",
-    icon: FaTwitter,
-    label: "Twitter",
-    link: "https://x.com/kedarghadyalji?t=FmvbXvlo0zHJhsuLMV-0sA&s=09",
   },
 ];
 
@@ -105,7 +92,7 @@ export const pageConfig = {
 const SITE_TITLE = "Kedar Ghadyalji";
 
 export const DEFAULT_META = {
-  title: `${SITE_TITLE} — AI Engineer & Full-Stack Developer`,
+  title: `${SITE_TITLE} — AI Engineer, Data Scientist & Full-Stack Developer`,
   description:
     "Kedar Ghadyalji builds full-stack web apps, developer tools and ML features. B.Tech AI & Data Science student in Mumbai.",
 };

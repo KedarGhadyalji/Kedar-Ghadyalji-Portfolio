@@ -1,7 +1,7 @@
 /**
  * What: site navbar: name, desktop nav links, and (below 768px) a
- * full-screen "pause menu" overlay with nav links, social icons, and a
- * resume link (the mobile equivalents of the desktop Footer's content).
+ * full-screen "pause menu" overlay with nav links and Resume, GitHub and
+ * LinkedIn buttons (the mobile equivalents of the desktop Footer's content).
  * Data from: src/data/siteConfig.js (navLinks, siteName, socialMedia,
  * contactInfo).
  * Used by: src/App.jsx.
@@ -195,19 +195,18 @@ const Navbar = () => {
                           target="_blank"
                           rel="noreferrer"
                           className="pause-jack"
-                          aria-label={s.label}
                         >
                           <Icon aria-hidden="true" />
+                          <span>{s.label}</span>
                         </a>
                       );
                     })}
-                    {/* Resume as a circular icon to match the social jacks. */}
+                    {/* Resume button, styled like GitHub and LinkedIn. */}
                     <a
                       href={contactInfo.resumeUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="pause-jack"
-                      aria-label="Resume"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -223,6 +222,7 @@ const Navbar = () => {
                         <line x1="9" y1="13" x2="15" y2="13" />
                         <line x1="9" y1="17" x2="13" y2="17" />
                       </svg>
+                      <span>Resume</span>
                     </a>
                   </div>
                 </motion.div>

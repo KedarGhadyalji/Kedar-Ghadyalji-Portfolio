@@ -278,37 +278,30 @@ html {
 }
 .pause-jacks {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 .pause-jack {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-size: 18px;
+  color: #fff;
   background: #1b1934;
   border: 3px solid #4a3f72;
   box-shadow: 0 0 0 3px #08040c;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s;
 }
 .pause-jack:hover {
   border-color: #5ce1e6;
 }
-.pause-jack img {
+.pause-jack svg {
   width: 20px;
   height: 20px;
-  object-fit: contain;
-  image-rendering: auto;
-}
-/* The resume jack uses an inline stroke SVG instead of a logo image. */
-.pause-jack svg {
-  width: 22px;
-  height: 22px;
-  color: #bcd0f5;
-  image-rendering: auto;
-  transition: color 0.15s;
-}
-.pause-jack:hover svg {
-  color: #7de7eb;
+  flex: none;
 }
 /* ---- Polish layer: pixel type, panels, buttons, motion ---- */
 @font-face {
@@ -356,6 +349,24 @@ span[class*="rounded-full"][class*="border"] { border-radius: 0; }
   text-underline-offset: 4px;
 }
 .px-link:hover { color: #fff; }
+
+/* Second-rank button: outlined, with the same press-down feel. */
+.px-btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  color: #7de7eb;
+  font-family: 'KG Pixel', monospace;
+  font-size: 1.125rem;
+  background: #0b0f1f;
+  border: 3px solid #5ce1e6;
+  box-shadow: 0 5px 0 #17707e;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.px-btn-outline:hover { transform: translateY(2px); box-shadow: 0 3px 0 #17707e; }
+.px-btn-outline:active { transform: translateY(5px); box-shadow: none; }
 
 :focus-visible { outline: 3px solid #5ce1e6; outline-offset: 3px; }
 

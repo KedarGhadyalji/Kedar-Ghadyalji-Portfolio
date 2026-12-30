@@ -1,5 +1,5 @@
 /**
- * What: desktop footer bar — resume link, social icons, and a copy-to-
+ * What: desktop footer bar: Resume, GitHub and LinkedIn buttons and a copy-to-
  * clipboard email button (hidden below 768px, where the same links live in
  * the Navbar's mobile pause menu instead).
  * Data from: src/data/siteConfig.js (socialMedia, contactInfo); email icon
@@ -26,50 +26,25 @@ const Footer = () => {
   return (
     <section className={`${styles.flexCenter} py-4  px-8 flex-col mt-auto`}>
       <div className="w-full flex flex-col sm:flex-row justify-between items-center ">
-        {/* Resume link — hidden below 768px (lives in the mobile pause menu instead). */}
-        <motion.div
-          whileHover="hover"
-          variants={hoverVariants}
-          className="hidden sm:block mb-6 sm:mb-0 z-10"
-        >
-          <a
-            href={contactInfo.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-white rock-surface text-sm inline-flex min-h-[44px] items-center px-4 pixel-shadow"
-          >
-            Resume
-          </a>
-        </motion.div>
-
-        {/* Social icons — hidden below 768px (live in the mobile pause menu instead).
-            Rendered as react-icons components (not <img>), since `social.icon`
-            is a component reference, not an image URL. */}
-        <div className="hidden sm:flex flex-wrap justify-center gap-3 mb-4 sm:mb-0 ">
-          {socialMedia.map((social) => {
-            const Icon = social.icon;
-            return (
-              <motion.div
-                key={social.id}
+        {/* Resume, GitHub and LinkedIn. Hidden below 768px, where they live in
+            the mobile pause menu instead. */}
+        <div className="hidden sm:flex gap-3 z-10">
+          {[{ label: "Resume", link: contactInfo.resumeUrl }, ...socialMedia].map(
+            ({ label, link, icon: Icon }) => (
+              <motion.a
+                key={label}
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover="hover"
                 variants={hoverVariants}
-                className="flex items-center justify-center rock-surface h-11 w-11"
+                className="rock-surface flex min-h-[44px] items-center gap-2 px-4 text-sm text-white pixel-shadow"
               >
-                <a
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-full w-full items-center justify-center"
-                >
-                  <Icon
-                    aria-hidden="true"
-                    className="w-[25px] h-[25px] text-white cursor-pointer block"
-                  />
-                </a>
-              </motion.div>
-            );
-          })}
+                {Icon && <Icon aria-hidden="true" className="h-5 w-5" />}
+                {label}
+              </motion.a>
+            ),
+          )}
         </div>
 
         {/* Email — copies the address instead of relying on a mailto: link
