@@ -14,6 +14,9 @@ export const projectsPageHeader = {
   intro: "Apps, libraries and tools I have built, mostly open source.",
 };
 
+// Put a deployed address in `live` to show a "Live site" button; leave it ""
+// to hide the button.
+//
 // `title` is the GitHub repository name. Public projects share one card. For a
 // private repository set `private: true` and leave out `href`. `featured` ones also appear on the home page. A screenshot
 // is picked up from src/assets/Projects by name; until then `icon` is shown.
@@ -21,6 +24,7 @@ export const projects = [
   {
     id: "wellness",
     title: "Mental Wellness Screening Platform",
+    live: "",
     private: true,
     featured: true,
     image: projectImages.wellness,
@@ -31,6 +35,7 @@ export const projects = [
   {
     id: "zerobucket",
     title: "ZeroBucket",
+    live: "",
     featured: true,
     image: projectImages.zerobucket,
     icon: Database,
@@ -41,6 +46,7 @@ export const projects = [
   {
     id: "pj",
     title: "Multi-Language-Code-Runner",
+    live: "",
     featured: true,
     image: projectImages.pj,
     desc: "Run code in 10 languages from the browser, with a Monaco editor, run history and rate limits. 120+ tests.",
@@ -50,6 +56,7 @@ export const projects = [
   {
     id: "spawn",
     title: "Spawn_Git_Clone",
+    live: "",
     featured: true,
     image: projectImages.spawn,
     desc: "Core Git commands rebuilt in Python with SHA-1 hashing and zlib compression. 412 tests, including comparisons with real Git.",
@@ -59,6 +66,7 @@ export const projects = [
   {
     id: "ccv",
     title: "craftedcv",
+    live: "",
     image: projectImages.ccv,
     desc: "MERN resume builder with PDF export and a Python service that flags weak verbs, passive voice and keyword gaps.",
     tags: ["React", "Express", "MongoDB"],
@@ -67,6 +75,7 @@ export const projects = [
   {
     id: "twaf",
     title: "tailwind-warning-auto-fix",
+    live: "",
     image: projectImages.twaf,
     desc: "Published VS Code extension that fixes Tailwind CSS warnings in one click and guides you through class conflicts.",
     tags: ["TypeScript", "VS Code"],
@@ -75,6 +84,7 @@ export const projects = [
   {
     id: "acv",
     title: "AnalyzedCV",
+    live: "",
     image: projectImages.acv,
     desc: "Checks a resume against a job description, using Puter for sign-in, storage and AI.",
     tags: ["React Router", "TypeScript", "Puter"],
@@ -83,6 +93,7 @@ export const projects = [
   {
     id: "gaipa",
     title: "genie-ai-pocket-agent",
+    live: "",
     image: projectImages.gaipa,
     desc: "Mobile app for chatting with preset or custom AI agents.",
     tags: ["Expo", "React Native", "Firebase"],
