@@ -14,14 +14,14 @@ const PrivateProjectCard = ({ project }) => {
 
   return (
     <article className="flex flex-col border-[3px] border-dashed border-[#ffd166] bg-[#0d0f22]/90 text-left shadow-[6px_6px_0_rgba(4,4,14,0.55)] md:flex-row">
-      <div className="grid aspect-video w-full place-items-center overflow-hidden bg-[#0b0f1f] md:w-[38%] md:flex-none md:self-center">
+      <div className="grid aspect-[2/1] w-full place-items-center overflow-hidden bg-[#0b0f1f] md:w-[38%] md:flex-none md:self-center">
         {project.image ? (
           <img
             src={project.image}
             alt={`${project.title} screenshot`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         ) : (
           Icon && <Icon aria-hidden="true" className="h-16 w-16 text-[#ffd166]" />

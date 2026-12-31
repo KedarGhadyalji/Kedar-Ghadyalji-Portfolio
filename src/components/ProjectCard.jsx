@@ -12,14 +12,14 @@ const ProjectCard = ({ project }) => {
 
   return (
     <article className="px-panel flex h-full flex-col overflow-hidden text-left">
-      <div className="grid aspect-video w-full place-items-center overflow-hidden bg-[#0b0f1f]">
+      <div className="grid aspect-[2/1] w-full place-items-center overflow-hidden bg-[#0b0f1f]">
         {project.image ? (
           <img
             src={project.image}
             alt={`${project.title} screenshot`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
         ) : (
           Icon && <Icon aria-hidden="true" className="h-16 w-16 text-[#5ce1e6]" />

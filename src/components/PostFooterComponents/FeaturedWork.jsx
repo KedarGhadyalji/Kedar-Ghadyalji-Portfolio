@@ -16,14 +16,14 @@ const FeaturedWork = () => (
         const Icon = p.icon;
         return (
           <li key={p.id} className="flex items-start gap-4 p-4 sm:p-5">
-            <div className="grid aspect-video w-20 flex-none place-items-center overflow-hidden border-2 border-[#3b4176] bg-[#0b0f1f] sm:w-28">
+            <div className="grid aspect-[2/1] w-20 flex-none place-items-center overflow-hidden border-2 border-[#3b4176] bg-[#0b0f1f] sm:w-28">
               {p.image ? (
                 <img
                   src={p.image}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               ) : (
                 Icon && <Icon aria-hidden="true" className="h-7 w-7 text-[#5ce1e6]" />
