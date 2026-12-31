@@ -1,11 +1,13 @@
 /**
  * What: the card for a project whose repository is private: a wide, gold-edged
- * card with a lock label and no button.
+ * card with a lock label. It has no code button; a "Live site" button appears
+ * if the project has a `live` address.
  * Data from: a single project object with `private: true` (see
  * src/data/projects.js).
  * Used by: src/pages/Projects.jsx.
  */
 import { Lock } from "lucide-react";
+import ProjectLinks from "./ProjectLinks";
 
 const PrivateProjectCard = ({ project }) => {
   const Icon = project.icon;
@@ -36,6 +38,7 @@ const PrivateProjectCard = ({ project }) => {
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-white/80">{project.desc}</p>
         <p className="mt-4 text-sm text-white/70">{project.tags.join(", ")}</p>
+        <ProjectLinks project={project} />
       </div>
     </article>
   );

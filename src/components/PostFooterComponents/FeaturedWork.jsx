@@ -7,6 +7,7 @@
 import { Link } from "react-router-dom";
 import { featuredWork } from "../../data/homeShowcase";
 import { projectsCta } from "../../data/home";
+import ProjectLinks from "../ProjectLinks";
 
 const FeaturedWork = () => (
   <section className="mb-10 text-left">
@@ -34,17 +35,7 @@ const FeaturedWork = () => (
               {p.private && (
                 <p className="mt-2 text-sm text-[#ffd166]">Private repository</p>
               )}
-              {p.href && (
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-link"
-                >
-                  Code on GitHub <span aria-hidden="true">↗</span>
-                  <span className="sr-only"> for {p.title}</span>
-                </a>
-              )}
+              <ProjectLinks project={p} />
             </div>
           </li>
         );
